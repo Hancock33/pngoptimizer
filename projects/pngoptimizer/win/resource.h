@@ -56,3 +56,4 @@
 #define IDC_EDIT_PPIX                           4007
 #define IDC_STATIC_MULT2                        4008
 #define IDC_EDIT_PPIY                           4009
+#define IDC_EDIT_JOBS                           5000

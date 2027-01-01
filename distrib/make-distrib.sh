@@ -1,5 +1,5 @@
 #!/bin/bash
-POVER=2.7
+POVER=2.7.1
 
 # Set current directory to the one containing this script
 cd "$(dirname "$0")"

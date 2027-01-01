@@ -6,3 +6,10 @@ distrib/deb
 distrib/tgz
 distrib/snap
 distrib/download
+# Visual Studio build outputs and local files
+Win32-Debug/
+Win32-Release/
+x64-Debug/
+x64-Release/
+.vs/
+*.user

@@ -1,10 +1,11 @@
 ﻿== PngOptimizer Changelog ==
 
 -----------------
-Unreleased
+2027-01 (2.7.1)
 
 - new: several files are optimized at the same time, number set by "Jobs" in the
   [Engine] section of the configuration file (0 for automatic)
+- new: "Jobs" can be set in the options dialog
 
 -----------------
 2021-11 (2.7)

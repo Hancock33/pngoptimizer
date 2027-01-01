@@ -66,6 +66,8 @@ bool PreferencesDlg::SetupUI()
 	m_editPpiX = GetItem("edit_ppix");
 	m_editPpiY = GetItem("edit_ppiy");
 
+	m_editJobs = GetItem("edit_jobs");
+
 	return true;
 }
 
@@ -101,6 +103,7 @@ void PreferencesDlg::LoadValues()
 	m_chkAvoidGreyWith.Check(m_settings.avoidGreyWithSimpleTransparency);
 	m_chkIgnoreAnimatedGifs.Check(m_settings.ignoreAnimatedGifs);
 	m_chkKeepFileDate.Check(m_settings.keepFileDate);
+	m_editJobs.SetTextInt(m_settings.jobCount);
 
 	m_radBkColorRemove.Check(m_settings.bkgdOption == POChunk_Remove);
 	m_radBkColorKeep.Check(m_settings.bkgdOption == POChunk_Keep);
@@ -134,6 +137,10 @@ bool PreferencesDlg::StoreValues()
 	m_settings.avoidGreyWithSimpleTransparency = m_chkAvoidGreyWith.IsChecked();
 	m_settings.ignoreAnimatedGifs = m_chkIgnoreAnimatedGifs.IsChecked();
 	m_settings.keepFileDate = m_chkKeepFileDate.IsChecked();
+
+	// 0 means automatic. The engine does not start more than 64 threads
+	const int jobCount = m_editJobs.GetTextInt();
+	m_settings.jobCount = jobCount < 0 ? 0 : (jobCount > 64 ? 64 : jobCount);
 
 	if( m_radBkColorRemove.IsChecked() )
 	{

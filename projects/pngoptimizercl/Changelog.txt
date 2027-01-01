@@ -1,7 +1,7 @@
 == PngOptimizerCL Changelog ==
 
 -----------------
-Unreleased
+2027-01 (2.7.1)
 
 - new: several files are optimized at the same time, see the "-Jobs" option
 

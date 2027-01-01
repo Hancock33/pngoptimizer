@@ -47,6 +47,8 @@ protected:
 	EditBox     m_editPpiX;
 	EditBox     m_editPpiY;
 
+	EditBox     m_editJobs;
+
 protected:
 	virtual bool SetupUI();
 	virtual void SetupConnections();

@@ -8,9 +8,9 @@
 
 // Version
 #define PNGO_APPNAME   "PngOptimizer"
-#define PNGO_VERSION   "2.7"
+#define PNGO_VERSION   "2.7.1"
 #define PNGO_WEBSITE   "http://psydk.org/pngoptimizer"
-#define PNGO_COPYRIGHT "Copyright \xC2\xA9 2002/2021 Hadrien Nilsson"
+#define PNGO_COPYRIGHT "Copyright \xC2\xA9 2002/2027 Hadrien Nilsson"
 
 // UI texts
 #define WELCOME_MESSAGE "Drop PNG, GIF, BMP or TGA files here"
