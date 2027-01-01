@@ -1,4 +1,4 @@
-name: Windows build
+name: Build
 
 on:
   push:
@@ -78,6 +78,29 @@ jobs:
           name: pngoptimizer-${{ steps.package.outputs.version }}-win-${{ matrix.arch }}
           path: dist/
           if-no-files-found: error
+
+  # Debug configuration: the release one treats warnings as errors
+  linux:
+    name: Build Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install GTK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev
+
+      - name: Build PngOptimizer
+        run: make -C projects/pngoptimizer
+
+      - name: Build PngOptimizerCL
+        run: make -C projects/pngoptimizercl
+
+      - name: Unit tests
+        run: |
+          make -C unit_tests/chustd_ut run
+          make -C unit_tests/poeng_ut run
 
   # Only for tags like v2.8: attach the builds to a GitHub release
   release:

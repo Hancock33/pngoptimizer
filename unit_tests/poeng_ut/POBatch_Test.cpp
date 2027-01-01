@@ -45,7 +45,10 @@ TEST(POBatch, FilesWritingTheSameOutputAreGrouped)
 {
 	ASSERT_EQ(1, CountGroups("dir/foo.gif", "dir/foo.bmp", "dir/foo.png"));
 	ASSERT_EQ(1, CountGroups("dir/foo.png", "dir/_foo.png", "dir/__FOO.tga"));
-	ASSERT_EQ(1, CountGroups("dir\\foo.png", "DIR/foo.gif"));
+	ASSERT_EQ(1, CountGroups("dir/foo.png", "DIR/foo.gif"));
+#if defined(_WIN32)
+	ASSERT_EQ(1, CountGroups("dir\\foo.png", "dir/foo.gif"));
+#endif
 }
 
 TEST(POBatch, UnrelatedFilesAreNotGrouped)
