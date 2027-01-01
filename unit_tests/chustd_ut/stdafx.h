@@ -13,10 +13,14 @@
 
 using namespace chustd;
 
+// In the namespace of String so that it is found by argument dependent lookup
+namespace chustd
+{
 inline std::ostream& operator<<(std::ostream& stream, const String& str)
 {
     char tmp[200];
     str.ToUtf8Z(tmp);
     return stream << tmp;
+}
 }
 #endif
