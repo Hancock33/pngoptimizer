@@ -258,8 +258,7 @@ void String::Unref()
 	// functions is buggy
 	ASSERT( pData->GetRef() > 0);
 
-	pData->Release();
-	if( pData->GetRef() <= 0 )
+	if( pData->Release() <= 0 )
 	{
 		// The instance owns the data
 		pData->Delete();

@@ -42,6 +42,8 @@ struct POEngineSettings
 	int            fctlDelayNum;
 	int            fctlDelayDen; // Seconds. If 0 then equals to 100
 
+	int            jobCount; // Number of files optimized at the same time. 0: automatic
+
 	POEngineSettings();
 	void LoadFromIni(const chustd::MemIniFile& ini);
 	void LoadFromArgv(const chustd::ArgvParser& ap);

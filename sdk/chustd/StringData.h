@@ -11,6 +11,7 @@
 
 #include "Memory.h"
 #include "Math.h"
+#include "Atomic.h"
 
 namespace chustd {
 
@@ -23,8 +24,8 @@ public:
 	uint16* GetBuffer() { return m_szBuffer; }
 	const uint16* GetBuffer() const { return m_szBuffer; }
 	int32 GetLength() const { return m_length; }
-	void AddRef() { ASSERT(m_ref != MAX_INT32); m_ref++;}
-	void Release() { ASSERT(m_ref != MAX_INT32); m_ref--;}
+	void AddRef() { ASSERT(m_ref != MAX_INT32); Atomic::Increment(&m_ref); }
+	int32 Release() { ASSERT(m_ref != MAX_INT32); return Atomic::Decrement(&m_ref); } // Returns the new count
 	int32 GetRef() const { return m_ref; }
 
 	void SetLength(int32 length) { ASSERT(m_ref != MAX_INT32); m_length = length; }

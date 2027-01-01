@@ -8,6 +8,7 @@
 #include "stdafx.h"
 #include "POEngine.h"
 #include "PaletteTranslator.h"
+#include "POBatch.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 const char k_szCannotStartWorkerThreads[] = "Cannot start worker threads";
@@ -129,6 +130,13 @@ POEngine::~POEngine()
 void POEngine::EnableUnicodeArrow()
 {
 	m_unicodeArrowEnabled = true;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+void POEngine::CopyOptionsFrom(const POEngine& engine)
+{
+	m_settings = engine.m_settings;
+	m_unicodeArrowEnabled = engine.m_unicodeArrowEnabled;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2254,16 +2262,38 @@ bool POEngine::OptimizeFileDisk(const String& filePath, const String& displayDir
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-// Optimizes multiple files and directories (private)
+// Optimizes one single file and prints the error, if any
 //
-// [in] baseDir            Directory name containing the files
-// [in] fileNames          File path relative to base dir
-// [in] displayDir         Directory name to display
-// [in] joker              Type of files managed
-// [in,out] multiOptiInfo  Optimization information
+// [in]   filePath
+// [in]   displayDir
+// [out]  optiInfo
+//
+// Returns true upon success
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-void POEngine::OptimizeFilesInternal(const String& baseDir, const StringArray& fileNames, const String& displayDir,
-                                     const String& joker, MultiOptiInfo& multiOptiInfo)
+bool POEngine::OptimizeFileDiskWithReport(const String& filePath, const String& displayDir, OptiInfo& optiInfo)
+{
+	const bool success = OptimizeFileDisk(filePath, displayDir, optiInfo);
+	if( !success )
+	{
+		String strLastError = GetLastErrorString();
+		PrintText(" (KO) ", TT_ActionFail);
+		PrintText(strLastError + "\n", TT_ErrorMsg);
+	}
+	m_astrErrors.Clear();
+	return success;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Lists the files to optimize, walking through the directories (private)
+//
+// [in] baseDir       Directory name containing the files
+// [in] fileNames     File path relative to base dir
+// [in] displayDir    Directory name to display
+// [in] joker         Type of files managed
+// [in,out] batch     Receives the files
+///////////////////////////////////////////////////////////////////////////////////////////////////
+void POEngine::CollectFiles(const String& baseDir, const StringArray& fileNames, const String& displayDir,
+                            const String& joker, POBatch& batch)
 {
 	const int32 fileCount = fileNames.GetSize();
 	for(int32 iFile = 0; iFile < fileCount; ++iFile)
@@ -2277,49 +2307,23 @@ void POEngine::OptimizeFilesInternal(const String& baseDir, const StringArray& f
 			// We cannot even read file attributes, so we just stop there for this file
 			AddError(k_szPathDoesNotExist);
 		}
-		else
+		else if( srcIsDir )
 		{
-			// We need the name alone
-			String strDirOnly, strNameOnly;
-			FilePath::Split(filePath, strDirOnly, strNameOnly);
-			if( srcIsDir )
-			{
-				// A directory, we optimize it before we continue
-				StringArray astrSubFileNames = Directory::GetFileNames(filePath, "*");
+			StringArray astrSubFileNames = Directory::GetFileNames(filePath, "*");
 
-				// Set the directory to display
-				String newDisplayDir;
-				if( !displayDir.IsEmpty() )
-				{
-					newDisplayDir = displayDir + "/";
-				}
-				newDisplayDir = newDisplayDir + strNameOnly;
-				OptimizeFilesInternal(filePath, astrSubFileNames, newDisplayDir, joker, multiOptiInfo);
-			}
-			else
+			// Set the directory to display
+			String newDisplayDir;
+			if( !displayDir.IsEmpty() )
 			{
-				// A file. Filter by extension.
-				if( IsFileExtensionSupported(FilePath::GetExtension(filePath), joker) )
-				{
-					// Call the single file optimization function
-					OptiInfo soi;
-					multiOptiInfo.optiCount++;
-					m_astrErrors.Clear();
-					if( !OptimizeFileDisk(filePath, displayDir, soi) )
-					{
-						multiOptiInfo.errorCount++;
-						String strLastError = GetLastErrorString();
-						PrintText(" (KO) ", TT_ActionFail);
-						PrintText(strLastError + "\n", TT_ErrorMsg);
-					}
-					else
-					{
-						multiOptiInfo.sizeBefore += soi.sizeBefore;
-						multiOptiInfo.sizeAfter += soi.sizeAfter;
-					}
-					m_astrErrors.Clear();
-				}
+				newDisplayDir = displayDir + "/";
 			}
+			newDisplayDir = newDisplayDir + FilePath::GetName(filePath);
+			CollectFiles(filePath, astrSubFileNames, newDisplayDir, joker, batch);
+		}
+		else if( IsFileExtensionSupported(FilePath::GetExtension(filePath), joker) )
+		{
+			batch.Add(filePath, displayDir);
+			m_astrErrors.Clear();
 		}
 	}
 }
@@ -2336,8 +2340,27 @@ void POEngine::OptimizeFilesInternal(const String& baseDir, const StringArray& f
 bool POEngine::OptimizeMultiFilesDisk(const StringArray& filePaths, const String& joker)
 {
 	uint32 startTime = System::GetTime();
+
+	// List the files first, so they can be dispatched to several threads
+	POBatch batch;
+	CollectFiles("", filePaths, "", joker, batch);
+	batch.Run(*this);
+
 	MultiOptiInfo multiOptiInfo;
-	OptimizeFilesInternal("", filePaths, "", joker, multiOptiInfo);
+	multiOptiInfo.optiCount = batch.GetJobCount();
+	for(int i = 0; i < batch.GetJobCount(); ++i)
+	{
+		const POBatch::Job& job = batch.GetJob(i);
+		if( job.success )
+		{
+			multiOptiInfo.sizeBefore += job.optiInfo.sizeBefore;
+			multiOptiInfo.sizeAfter += job.optiInfo.sizeAfter;
+		}
+		else
+		{
+			multiOptiInfo.errorCount++;
+		}
+	}
 
 	bool success = (multiOptiInfo.errorCount == 0);
 	if( multiOptiInfo.optiCount > 1 )
@@ -2353,7 +2376,7 @@ bool POEngine::OptimizeMultiFilesDisk(const StringArray& filePaths, const String
 	}
 	else
 	{
-		// OptimizeFilesInternal will silently filter out files that are not supported.
+		// CollectFiles will silently filter out files that are not supported.
 		// However, for a public function, when no file at all is optimized, this is
 		// considered as an error.
 		if( multiOptiInfo.optiCount == 0 && multiOptiInfo.errorCount == 0

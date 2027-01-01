@@ -15,6 +15,13 @@ class System
 public:
 	static uint32 GetTime();
 	static uint64 GetTime64();
+
+	// Number of logical processors, at least 1
+	static int GetProcessorCount();
+
+	// Physical memory the application can expect to use, in bytes
+	static int64 GetAvailableMemory();
+
 	static String GetFontsDirectory(); // Replace with FontFilePathFromFamilyName() ?
 	
 	// Get the user specific directory where to store applications settings

@@ -320,7 +320,7 @@ void  Memory::Free(void* p)
 ///////////////////////////////////////////////////////////////////////////////
 int Memory::GetSize(void* p)
 {
-#if defined(_MSC_VER)
+#if defined(_WIN32)
 	return static_cast<int>(_msize(p));
 #elif defined(__linux__)
 	return malloc_usable_size(p);

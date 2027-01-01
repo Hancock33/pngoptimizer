@@ -33,6 +33,8 @@ static const char k_szKeepFrameControl[]       = "KeepFrameControl";
 static const char k_szForcedDelayNumerator[]   = "ForcedDelayNumerator";
 static const char k_szForcedDelayDenominator[] = "ForcedDelayDenominator";
 
+static const char k_szJobs[] = "Jobs";
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 POEngineSettings::POEngineSettings()
 {
@@ -53,6 +55,8 @@ POEngineSettings::POEngineSettings()
 	fctlOption = POChunk_Keep;
 	fctlDelayNum = 1;
 	fctlDelayDen = 10;
+
+	jobCount = 0;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -130,6 +134,8 @@ void POEngineSettings::LoadFromIni(const MemIniFile& ini)
 
 	ini.GetInt(k_szForcedDelayNumerator, fctlDelayNum);
 	ini.GetInt(k_szForcedDelayDenominator, fctlDelayDen);
+
+	ini.GetInt(k_szJobs, jobCount);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -164,6 +170,8 @@ void POEngineSettings::SaveToIni(MemIniFile& ini) const
 	ini.SetInt(k_szKeepFrameControl, fctlOption);
 	ini.SetInt(k_szForcedDelayNumerator, fctlDelayNum);
 	ini.SetInt(k_szForcedDelayDenominator, fctlDelayDen);
+
+	ini.SetInt(k_szJobs, jobCount);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -243,6 +251,8 @@ void POEngineSettings::LoadFromArgv(const ArgvParser& ap)
 	fctlOption = GetChunkOption(ap, k_szKeepTextualData);
 	fctlDelayNum = ap.GetFlagInt(k_szForcedDelayNumerator);
 	fctlDelayDen = ap.GetFlagInt(k_szForcedDelayDenominator);
+
+	jobCount = ap.GetFlagInt(k_szJobs);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -265,6 +275,7 @@ void POEngineSettings::WriteArgvUsage(const String& indent)
 
 	Console::WriteLine(indent + "[-" + String(k_szKeepFrameControl) + "][:K|F]     [-" + String(k_szForcedDelayNumerator) + ":1] [-" 
 	                                                                                   + String(k_szForcedDelayDenominator) + ":30]");
+	Console::WriteLine(indent + "[-" + String(k_szJobs) + ":N]");
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

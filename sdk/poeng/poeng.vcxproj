@@ -210,6 +210,7 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="POEngineSettings.cpp" />
+    <ClCompile Include="POBatch.cpp" />
     <ClCompile Include="POWorkerThread.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -227,6 +228,7 @@
     <ClInclude Include="poeng.h" />
     <ClInclude Include="POEngine.h" />
     <ClInclude Include="POEngineSettings.h" />
+    <ClInclude Include="POBatch.h" />
     <ClInclude Include="POWorkerThread.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>

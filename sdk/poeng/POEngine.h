@@ -12,6 +12,8 @@ using namespace chustd;
 #include "POEngineSettings.h"
 #include "POWorkerThread.h"
 
+class POBatch;
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PNG optimizing engine class
 class POEngine
@@ -84,6 +86,12 @@ public:
 
 	chustd::String GetLastErrorString() const;
 	void ClearLastError();
+
+	// Same as OptimizeFileDisk, but also fires the error message upon failure
+	bool OptimizeFileDiskWithReport(const chustd::String& filePath, const chustd::String& displayDir, OptiInfo& optiInfo);
+
+	// Copies the settings and the display options, but not the event observers
+	void CopyOptionsFrom(const POEngine& engine);
 
 	bool WarmUp();
 	void EnableUnicodeArrow();
@@ -172,8 +180,8 @@ private:
 			sizeAfter = 0;
 		}
 	};
-	void OptimizeFilesInternal(const String& baseDir, const StringArray& filePaths, const String& displayDir,
-	                   const String& joker, MultiOptiInfo& optiInfo);
+	void CollectFiles(const String& baseDir, const StringArray& fileNames, const String& displayDir,
+	                  const String& joker, POBatch& batch);
 
 	bool Optimize(PngDumpData& dd, const OptiTarget& target, OptiInfo&);
 	bool OptimizeFileStreamNoBackup(IFile& fileImage, const OptiTarget& target, OptiInfo&);

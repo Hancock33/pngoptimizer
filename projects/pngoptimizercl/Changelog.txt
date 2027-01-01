@@ -1,6 +1,11 @@
 == PngOptimizerCL Changelog ==
 
 -----------------
+Unreleased
+
+- new: several files are optimized at the same time, see the "-Jobs" option
+
+-----------------
 2021-11 (2.7)
 
 - fixed: bad conversion of palette mode PNGs to grayscale 

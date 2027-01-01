@@ -6,6 +6,7 @@
 
 #include "stdafx.h"
 #include "FilePath.h"
+#include "Array.h"
 #include "StringBuilder.h"
 
 namespace chustd {
@@ -132,6 +133,38 @@ String FilePath::GetName(const String& path)
 	String dir, name;
 	Split(path, dir, name);
 	return name;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+String FilePath::GetFullPath(const String& path)
+{
+#if defined(_WIN32)
+	// First call to get the needed size, including the final 0
+	const DWORD size = ::GetFullPathNameW(path.GetBuffer(), 0, nullptr, nullptr);
+	Array<wchar> buf;
+	if( size == 0 || !buf.SetSize(static_cast<int>(size)) )
+	{
+		return path;
+	}
+	const DWORD length = ::GetFullPathNameW(path.GetBuffer(), size, &buf[0], nullptr);
+	if( length == 0 || length >= size )
+	{
+		return path;
+	}
+	return String(&buf[0], static_cast<int>(length));
+
+#elif defined(__linux__)
+	// Only resolve the directory, the file may not exist
+	String dir, name;
+	Split(path, dir, name);
+	char dir8[PATH_MAX];
+	char fullDir8[PATH_MAX];
+	if( !(dir.IsEmpty() ? String(".") : dir).ToUtf8Z(dir8) || realpath(dir8, fullDir8) == nullptr )
+	{
+		return path;
+	}
+	return Combine(String::FromUtf8Z(fullDir8), name);
+#endif
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

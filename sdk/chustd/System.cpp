@@ -49,6 +49,40 @@ uint64 System::GetTime64()
 }
 
 ///////////////////////////////////////////////////////////////////////////////
+int System::GetProcessorCount()
+{
+#if defined(_WIN32)
+	SYSTEM_INFO info;
+	::GetSystemInfo(&info);
+	const int count = static_cast<int>(info.dwNumberOfProcessors);
+
+#elif defined(__linux__)
+	const int count = static_cast<int>(sysconf(_SC_NPROCESSORS_ONLN));
+#endif
+	return count < 1 ? 1 : count;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+int64 System::GetAvailableMemory()
+{
+#if defined(_WIN32)
+	MEMORYSTATUSEX status;
+	status.dwLength = sizeof(status);
+	if( !::GlobalMemoryStatusEx(&status) )
+	{
+		return 0;
+	}
+	// A 32-bit process is limited by its address space
+	const DWORDLONG available = status.ullAvailPhys < status.ullAvailVirtual ? status.ullAvailPhys : status.ullAvailVirtual;
+	return static_cast<int64>(available);
+
+#elif defined(__linux__)
+	// The count of available pages does not include the disk cache, so use the total
+	return static_cast<int64>(sysconf(_SC_PHYS_PAGES)) * sysconf(_SC_PAGESIZE);
+#endif
+}
+
+///////////////////////////////////////////////////////////////////////////////
 String System::GetFontsDirectory()
 {
 #if defined(_WIN32)

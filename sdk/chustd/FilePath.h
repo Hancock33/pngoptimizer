@@ -39,6 +39,9 @@ public:
 
 	// Gets the name of a file from its path
 	static String GetName(const String& path);
+
+	// Gets the absolute path of a file. Returns the path unchanged upon failure.
+	static String GetFullPath(const String& path);
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////

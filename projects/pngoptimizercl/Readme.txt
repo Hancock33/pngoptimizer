@@ -57,6 +57,16 @@ KeepTextualData can also receive an argument:
 
 pngoptimizercl -file:"myfile.png" -KeepTextualData:F -ForcedTextKeyword:Author -ForcedTextData:"Hadrien Nilsson"
 
+== About Jobs option ==
+
+By default, PngOptimizerCL optimizes several files at the same time, depending on the number of
+processors and the available memory. Messages are still displayed in the order of the files.
+
+- Use Jobs:N to optimize N files at the same time (64 at most)
+- Use Jobs:1 to optimize files one after the other
+
+pngoptimizercl -file:"*.png" -Jobs:4
+
 == About KeepFrameControl option ==
 
 With an APNG file, you can change the play speed by changing the fcTL chunk delay_num and delay_den:

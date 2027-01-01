@@ -1,6 +1,12 @@
 ﻿== PngOptimizer Changelog ==
 
 -----------------
+Unreleased
+
+- new: several files are optimized at the same time, number set by "Jobs" in the
+  [Engine] section of the configuration file (0 for automatic)
+
+-----------------
 2021-11 (2.7)
 
 - change: ensure the window is fully visible on Windows
