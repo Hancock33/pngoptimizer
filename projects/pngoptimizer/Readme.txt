@@ -110,6 +110,16 @@ For advanced PNG options, perform a right click to display a context menu.
  physical size of pixels. Some systems use this information to offer an optimal
  display according to the pixel definition of the screen or printer.
 
+* Files optimized at the same time (Jobs) *
+
+ When you drop several files, PngOptimizer optimizes more than one of them at
+ once. With 0 (the default), the number is chosen from the number of processors
+ and the available memory. Enter a number from 1 to 64 to set it yourself, 1
+ meaning one file after the other. Higher numbers use more memory. A single
+ file is not optimized any faster.
+
+ This is saved as "Jobs" in the [Engine] section of PngOptimizer.ini.
+
 == Screenshot options ==
 
 * Paste screenshot

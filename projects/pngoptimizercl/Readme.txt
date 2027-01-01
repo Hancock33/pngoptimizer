@@ -63,6 +63,7 @@ By default, PngOptimizerCL optimizes several files at the same time, depending o
 processors and the available memory. Messages are still displayed in the order of the files.
 
 - Use Jobs:N to optimize N files at the same time (64 at most)
+- Use Jobs:0, or leave the option out, to choose the number automatically
 - Use Jobs:1 to optimize files one after the other
 
 pngoptimizercl -file:"*.png" -Jobs:4
