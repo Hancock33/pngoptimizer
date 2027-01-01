@@ -86,6 +86,12 @@ void POApplication::OnSettingsChanged()
 }
 
 ///////////////////////////////////////////////////////////////////////////////
+void POApplication::OnCancelRequested()
+{
+	m_engine.RequestCancel();
+}
+
+///////////////////////////////////////////////////////////////////////////////
 int POApplication::ThreadProcStatic(void* p)
 {
 	auto that = reinterpret_cast<POApplication*>(p);
@@ -108,6 +114,7 @@ int POApplication::ThreadProc()
 		// Start consuming m_filePaths
 		StringArray filePaths = m_filePaths;
 		m_filePaths.Clear();
+		m_engine.ResetCancel();
 		m_engine.OptimizeMultiFilesDisk(filePaths);
 	}
 	return 0;
@@ -220,6 +227,7 @@ void POApplication::OnStartup()
 		//return false;
 	}
 	m_mainwnd.FilesDropped.Connect(this, &POApplication::OnFilesDropped);
+	m_mainwnd.CancelRequested.Connect(this, &POApplication::OnCancelRequested);
 
 #ifdef WANTS_TRACECTL_TEST
 	TestTraceCtl(m_mainwnd);
@@ -256,6 +264,7 @@ int POApplication::Run(int argc, char** argv)
 	m_pGtkApp = nullptr;
 
 	m_exitNow = true;
+	m_engine.RequestCancel(); // Do not wait for the whole batch
 	m_semStart.Increment();
 	m_thread.WaitForExit();
 

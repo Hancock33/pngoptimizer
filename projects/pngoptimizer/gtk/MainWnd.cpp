@@ -111,6 +111,11 @@ void MainWnd::OnClear()
 	m_traceCtl.Clear();
 }
 
+void MainWnd::OnCancel()
+{
+	CancelRequested.Fire();
+}
+
 void MainWnd::OnAbout()
 {
 	AboutDlg aboutDlg;
@@ -171,11 +176,17 @@ bool MainWnd::Create(GtkApplication* pGtkApp, const char* welcomeMsg)
 	////////////////////////////
 	// Hamburger menu
 	auto menu = g_menu_new();
+  	g_menu_append(menu, "Cancel optimization", "win.cancel");
   	g_menu_append(menu, "Preferences", "win.preferences");
   	g_menu_append(menu, "About", "win.about");
 	auto popover = gtk_popover_new_from_model(hamburgerButton, G_MENU_MODEL(menu));
 
 	gtk_menu_button_set_popover(GTK_MENU_BUTTON(hamburgerButton), popover);
+
+	m_actCancel.Create(this, "cancel");
+	m_actCancel.Activate.Connect(this, &MainWnd::OnCancel);
+	const gchar* cancelAccels[] = { "Escape", nullptr };
+	gtk_application_set_accels_for_action(pGtkApp, "win.cancel", cancelAccels);
 
 	m_actPreferences.Create(this, "preferences");
 	m_actPreferences.Activate.Connect(this, &MainWnd::OnPreferences);

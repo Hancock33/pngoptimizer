@@ -78,6 +78,12 @@ public:
 	};
 
 	bool OptimizeMultiFilesDisk(const chustd::StringArray& filePaths, const chustd::String& joker = "");
+
+	// Makes OptimizeMultiFilesDisk skip the files not started yet. Can be called from any thread.
+	// The request stays until ResetCancel is called.
+	void RequestCancel();
+	void ResetCancel();
+	bool IsCancelRequested() const;
 	bool OptimizeFileDisk(const chustd::String& filePath, const chustd::String& displayDir, OptiInfo& optiInfo);
 	bool OptimizeFileDiskNoBackup(const chustd::String& filePath, const chustd::String& newFilePath, OptiInfo& optiInfo);
 	bool OptimizeExternalBuffer(const chustd::PngDumpData& ds, const chustd::String& filePath);
@@ -126,6 +132,9 @@ private:
 	POWorkerThread m_workerThreads[4];
 
 	bool m_unicodeArrowEnabled; // To have a nice arrow for ->
+
+	mutable chustd::CriticalSection m_cancelLock; // Protects m_cancelRequested
+	bool m_cancelRequested;
 
 	// Holds source information
 	struct SrcInfo

@@ -6,6 +6,8 @@
 - new: several files are optimized at the same time, number set by "Jobs" in the
   [Engine] section of the configuration file (0 for automatic)
 - new: "Jobs" can be set in the options dialog
+- new: an optimization can be cancelled with Esc or the menu
+- changed: the automatic "Jobs" count depends on the size of the images
 
 -----------------
 2021-11 (2.7)

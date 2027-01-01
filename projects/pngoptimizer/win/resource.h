@@ -15,6 +15,7 @@
 #define IDM_CLEARLIST                           504
 #define IDM_PNGOPTIONS                          505
 #define IDM_ABOUT                               506
+#define IDM_CANCEL                              507
 #define IDC_RADIO_DEFAULT                       1000
 #define IDC_STATIC_VERSION                      1000
 #define IDC_RADIO_CUSTOM                        1001

@@ -7,6 +7,7 @@ IDR_MENU MENU
 {
     POPUP "PngOptimizer Menu"
     {
+        MENUITEM "Cancel optimization\tEsc", IDM_CANCEL
         MENUITEM "PNG options...", IDM_PNGOPTIONS
         MENUITEM SEPARATOR
         MENUITEM "Paste screenshot\tCtrl+V", IDM_PASTEFROMCLIPBOARD

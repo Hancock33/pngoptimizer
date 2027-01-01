@@ -27,8 +27,9 @@ public:
 		// Result
 		POEngine::OptiInfo optiInfo;
 		bool success;
+		bool skipped; // true if not done because of POEngine::RequestCancel
 
-		Job() : success(false), next(-1), isFirst(true), done(false) {}
+		Job() : success(false), skipped(false), next(-1), isFirst(true), done(false) {}
 
 	private:
 		friend class POBatch;
@@ -46,6 +47,12 @@ public:
 
 	POBatch();
 
+	// Public for unit testing
+	int  LinkConflictingJobs();
+	static int   ComputeWorkerCount(int wantedCount, int groupCount, int processorCount,
+	                                int64 availableMemory, int64 memoryPerWorker);
+	static int64 EstimateMemory(const String& filePath);
+
 private:
 	class Worker;
 
@@ -53,14 +60,14 @@ private:
 	CriticalSection m_lock;         // Protects m_nextJob, Job::done and Job::messages
 	Semaphore       m_semProgress;  // Incremented when a job has something new to tell
 	int             m_nextJob;      // Next job to look at when a worker is available
+	const POEngine* m_pOwner;       // Engine given to Run(), tells if the batch is cancelled
 
 private:
-	int  LinkConflictingJobs();
+	void DoJob(POEngine& engine, Job& job);
+	int64 EstimateLargestMemory() const;
 	int  TakeJob();
 	bool RunParallel(POEngine& engine, int workerCount);
 	void RunSequential(POEngine& engine);
-
-	static int ComputeWorkerCount(int wantedCount, int groupCount);
 
 	POBatch(const POBatch&);
 	POBatch& operator=(const POBatch&);

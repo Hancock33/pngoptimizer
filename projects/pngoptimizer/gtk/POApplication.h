@@ -40,6 +40,7 @@ private:
 	void OnFilesDropped(const StringArray& filePaths);
 	void OnEngineProgressing(const POEngine::ProgressingArg& arg);
 	void OnSettingsChanged();
+	void OnCancelRequested();
 
 	static int ThreadProcStatic(void*);
 	int ThreadProc();

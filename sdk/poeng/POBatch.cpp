@@ -13,8 +13,11 @@
 // Upper limit for the number of files optimized at the same time
 static const int k_maxWorkerCount = 64;
 
-// In automatic mode, memory we want to have for each file optimized at the same time
-static const int64 k_memoryPerWorker = 512 * 1024 * 1024;
+// In automatic mode, memory we want to have for a file when its size cannot be guessed
+static const int64 k_unknownMemory = 512 * 1024 * 1024;
+
+// Memory used whatever the size of the image
+static const int64 k_baseMemory = 32 * 1024 * 1024;
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 class POBatch::Worker
@@ -55,7 +58,7 @@ private:
 			{
 				m_currentJob = index;
 				Job& job = *m_batch.m_jobs[index];
-				job.success = m_engine.OptimizeFileDiskWithReport(job.filePath, job.displayDir, job.optiInfo);
+				m_batch.DoJob(m_engine, job);
 				{
 					TmpLock lock(m_batch.m_lock);
 					job.done = true;
@@ -79,7 +82,7 @@ private:
 };
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-POBatch::POBatch() : m_nextJob(0)
+POBatch::POBatch() : m_nextJob(0), m_pOwner(nullptr)
 {
 }
 
@@ -99,8 +102,15 @@ void POBatch::Add(const String& filePath, const String& displayDir)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 void POBatch::Run(POEngine& engine)
 {
+	m_pOwner = &engine;
+
 	const int groupCount = LinkConflictingJobs();
-	const int workerCount = ComputeWorkerCount(engine.m_settings.jobCount, groupCount);
+	const int wantedCount = engine.m_settings.jobCount;
+
+	// The file headers are only read when the count is automatic
+	const int64 memoryPerWorker = wantedCount <= 0 ? EstimateLargestMemory() : k_unknownMemory;
+	const int workerCount = ComputeWorkerCount(wantedCount, groupCount, System::GetProcessorCount(),
+	                                           System::GetAvailableMemory(), memoryPerWorker);
 
 	if( workerCount <= 1 || !RunParallel(engine, workerCount) )
 	{
@@ -113,9 +123,19 @@ void POBatch::RunSequential(POEngine& engine)
 {
 	for(int i = 0; i < m_jobs.GetSize(); ++i)
 	{
-		Job& job = *m_jobs[i];
-		job.success = engine.OptimizeFileDiskWithReport(job.filePath, job.displayDir, job.optiInfo);
+		DoJob(engine, *m_jobs[i]);
 	}
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+void POBatch::DoJob(POEngine& engine, Job& job)
+{
+	if( m_pOwner->IsCancelRequested() )
+	{
+		job.skipped = true;
+		return;
+	}
+	job.success = engine.OptimizeFileDiskWithReport(job.filePath, job.displayDir, job.optiInfo);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -282,19 +302,136 @@ int POBatch::LinkConflictingJobs()
 	return groupCount;
 }
 
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+static uint32 ReadLe16(const uint8* p) { return p[0] | (p[1] << 8); }
+static uint32 ReadLe32(const uint8* p) { return ReadLe16(p) | (ReadLe16(p + 2) << 16); }
+static uint32 ReadBe32(const uint8* p)
+{
+	return (static_cast<uint32>(p[0]) << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+}
+
+static int64 MemoryForImage(int64 width, int64 height, int bytesPerPixel)
+{
+	if( width <= 0 || height <= 0 || width > 0xffffff || height > 0xffffff )
+	{
+		return k_unknownMemory;
+	}
+	return k_baseMemory + width * height * bytesPerPixel;
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-// [in] wantedCount  Number of files to optimize at the same time, 0 for automatic
-// [in] groupCount   Number of independent groups of jobs
+// Guesses the peak memory needed to optimize a file, from its header. The bytes per pixel come from
+// measures of the memory used by PngOptimizerCL.
+// Returns k_unknownMemory if the size of the image cannot be known cheaply (GIF, APNG, bad file).
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-int POBatch::ComputeWorkerCount(int wantedCount, int groupCount)
+int64 POBatch::EstimateMemory(const String& filePath)
+{
+	File file;
+	if( !file.Open(filePath) )
+	{
+		return k_unknownMemory;
+	}
+	uint8 header[33];
+	if( file.Read(header, sizeof(header)) != static_cast<int>(sizeof(header)) )
+	{
+		return k_unknownMemory;
+	}
+
+	const String ext = FilePath::GetExtension(filePath).ToLowerCase();
+	if( ext == "png" )
+	{
+		if( ReadBe32(header) != 0x89504e47 || ReadBe32(header + 12) != 0x49484452 ) // IHDR
+		{
+			return k_unknownMemory;
+		}
+		const int bitDepth = header[24];
+		int bytesPerPixel = 0;
+		switch( header[25] ) // Color type
+		{
+		case 0: bytesPerPixel = 8; break;  // Grey
+		case 2: bytesPerPixel = 26; break; // RGB
+		case 3: bytesPerPixel = 12; break; // Palette
+		case 4: bytesPerPixel = 16; break; // Grey + alpha
+		case 6: bytesPerPixel = 40; break; // RGBA
+		default:
+			return k_unknownMemory;
+		}
+		if( bitDepth == 16 )
+		{
+			bytesPerPixel *= 2;
+		}
+
+		// An animated PNG has an acTL chunk before the image data, and its frame count is unknown
+		int64 position = 33; // After IHDR
+		for(;;)
+		{
+			uint8 chunk[8];
+			if( !file.SetPosition(position) || file.Read(chunk, sizeof(chunk)) != static_cast<int>(sizeof(chunk)) )
+			{
+				return k_unknownMemory;
+			}
+			const uint32 name = ReadBe32(chunk + 4);
+			if( name == 0x6163544c ) // acTL
+			{
+				return k_unknownMemory;
+			}
+			if( name == 0x49444154 ) // IDAT
+			{
+				break;
+			}
+			position += 12 + static_cast<int64>(ReadBe32(chunk));
+		}
+		return MemoryForImage(ReadBe32(header + 16), ReadBe32(header + 20), bytesPerPixel);
+	}
+	if( ext == "bmp" )
+	{
+		if( header[0] != 'B' || header[1] != 'M' || ReadLe32(header + 14) < 40 )
+		{
+			return k_unknownMemory;
+		}
+		const int32 height = static_cast<int32>(ReadLe32(header + 22)); // Negative if top-down
+		return MemoryForImage(static_cast<int32>(ReadLe32(header + 18)), height < 0 ? -static_cast<int64>(height) : height, 40);
+	}
+	if( ext == "tga" )
+	{
+		return MemoryForImage(ReadLe16(header + 12), ReadLe16(header + 14), 40);
+	}
+	return k_unknownMemory;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Any file can be processed at the same time as any other, so the largest one sets the allowance
+int64 POBatch::EstimateLargestMemory() const
+{
+	int64 largest = k_baseMemory;
+	for(int i = 0; i < m_jobs.GetSize(); ++i)
+	{
+		const int64 memory = EstimateMemory(m_jobs[i]->filePath);
+		if( memory > largest )
+		{
+			largest = memory;
+		}
+	}
+	return largest;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// [in] wantedCount      Number of files to optimize at the same time, 0 for automatic
+// [in] groupCount       Number of independent groups of jobs
+// [in] processorCount   Used in automatic mode
+// [in] availableMemory  Used in automatic mode
+// [in] memoryPerWorker  Used in automatic mode
+///////////////////////////////////////////////////////////////////////////////////////////////////
+int POBatch::ComputeWorkerCount(int wantedCount, int groupCount, int processorCount,
+                                int64 availableMemory, int64 memoryPerWorker)
 {
 	int count = wantedCount;
 	if( count <= 0 )
 	{
-		count = System::GetProcessorCount();
+		count = processorCount;
 
 		// Decoded images can be large, avoid memory exhaustion
-		const int64 memoryCount = System::GetAvailableMemory() / k_memoryPerWorker;
+		const int64 memoryCount = availableMemory / memoryPerWorker;
 		if( memoryCount < count )
 		{
 			count = static_cast<int>(memoryCount);

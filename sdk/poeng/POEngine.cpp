@@ -119,6 +119,7 @@ POEngine::POEngine()
 	// Default to false because of older versions of Windows
 	// that cannot display some unicode symbols
 	m_unicodeArrowEnabled = false;
+	m_cancelRequested = false;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -130,6 +131,25 @@ POEngine::~POEngine()
 void POEngine::EnableUnicodeArrow()
 {
 	m_unicodeArrowEnabled = true;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+void POEngine::RequestCancel()
+{
+	TmpLock lock(m_cancelLock);
+	m_cancelRequested = true;
+}
+
+void POEngine::ResetCancel()
+{
+	TmpLock lock(m_cancelLock);
+	m_cancelRequested = false;
+}
+
+bool POEngine::IsCancelRequested() const
+{
+	TmpLock lock(m_cancelLock);
+	return m_cancelRequested;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2348,10 +2368,15 @@ bool POEngine::OptimizeMultiFilesDisk(const StringArray& filePaths, const String
 
 	MultiOptiInfo multiOptiInfo;
 	multiOptiInfo.optiCount = batch.GetJobCount();
+	int skippedCount = 0;
 	for(int i = 0; i < batch.GetJobCount(); ++i)
 	{
 		const POBatch::Job& job = batch.GetJob(i);
-		if( job.success )
+		if( job.skipped )
+		{
+			skippedCount++;
+		}
+		else if( job.success )
 		{
 			multiOptiInfo.sizeBefore += job.optiInfo.sizeBefore;
 			multiOptiInfo.sizeAfter += job.optiInfo.sizeAfter;
@@ -2362,8 +2387,14 @@ bool POEngine::OptimizeMultiFilesDisk(const StringArray& filePaths, const String
 		}
 	}
 
-	bool success = (multiOptiInfo.errorCount == 0);
-	if( multiOptiInfo.optiCount > 1 )
+	bool success = (multiOptiInfo.errorCount == 0 && skippedCount == 0);
+	if( skippedCount > 0 )
+	{
+		AddError("Cancelled");
+		PrintText("-- Cancelled --  " + String::FromInt(skippedCount) + " file(s) not optimized ", TT_BatchDoneFail);
+		PrintSizeChange(multiOptiInfo.sizeBefore, multiOptiInfo.sizeAfter, false);
+	}
+	else if( multiOptiInfo.optiCount > 1 )
 	{
 		// Several files, write a summary of the batch optimization
 		String doneMsg;

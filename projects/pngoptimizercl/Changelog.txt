@@ -4,6 +4,7 @@
 2027-01 (2.7.1)
 
 - new: several files are optimized at the same time, see the "-Jobs" option
+- changed: the automatic "Jobs" count depends on the size of the images
 
 -----------------
 2021-11 (2.7)

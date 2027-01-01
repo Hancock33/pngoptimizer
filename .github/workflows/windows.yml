@@ -51,6 +51,15 @@ jobs:
             exit 1
           fi
 
+      - name: Unit tests
+        shell: bash
+        run: |
+          for test in chustd_ut poeng_ut; do
+            msbuild.exe "unit_tests/$test/$test.sln" -m -p:Configuration=Release -p:Platform=${{ matrix.platform }}
+            # The tests use paths relative to their own directory
+            (cd "unit_tests/$test" && "./${{ matrix.platform }}-Release/$test.exe")
+          done
+
       - name: Package
         id: package
         shell: bash

@@ -313,6 +313,14 @@ LRESULT MainWnd::WndProc(UINT nMsg, WPARAM wParam, LPARAM lParam)
 				Clear();
 				return 0;
 			}
+			else if( nId == IDM_CANCEL )
+			{
+				if( m_pApp->IsJobRunning() )
+				{
+					m_pApp->m_engine.RequestCancel();
+				}
+				return 0;
+			}
 			else if( nId == IDM_ABOUT )
 			{
 				DoAbout();
@@ -365,6 +373,7 @@ void MainWnd::HandleMenuItemStates(HMENU hSubMenu)
 		nEnable = MF_ENABLED;
 	}
 	EnableMenuItem(hSubMenu, IDM_PNGOPTIONS, nEnable);
+	EnableMenuItem(hSubMenu, IDM_CANCEL, m_pApp->IsJobRunning() ? MF_ENABLED : MF_GRAYED);
 
 	nEnable = MF_GRAYED;
 

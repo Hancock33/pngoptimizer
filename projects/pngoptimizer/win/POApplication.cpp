@@ -82,6 +82,8 @@ void POApplication::StartJob()
 	// Bug me not with other file names while working
 	m_mainwnd.AllowFileDropping(false);
 
+	m_engine.ResetCancel();
+
 	if( !m_workingThread.Start(ThreadProcStatic, this) )
 	{
 		m_mainwnd.WriteLine(L"Cannot create working thread", CrFromTc(POEngine::TT_ErrorMsg));
@@ -469,12 +471,13 @@ bool POApplication::Initialize(HINSTANCE hInstance)
 	//  - Ctrl+V or Shift+Inser to paste screenshot
 	//  - Ctrl+Shift+Delete to clear the list
 
-	const int accelCount = 3;
+	const int accelCount = 4;
 	static ACCEL aAccels[accelCount] =
 	{
 		{ FCONTROL | FVIRTKEY,          'V',       IDM_PASTEFROMCLIPBOARD },
 		{ FSHIFT   | FVIRTKEY,          VK_INSERT, IDM_PASTEFROMCLIPBOARD },
-		{ FCONTROL | FVIRTKEY,          VK_DELETE, IDM_CLEARLIST }
+		{ FCONTROL | FVIRTKEY,          VK_DELETE, IDM_CLEARLIST },
+		{ FVIRTKEY,                     VK_ESCAPE, IDM_CANCEL }
 	};
 
 	m_hAccel = CreateAcceleratorTable(aAccels, accelCount);

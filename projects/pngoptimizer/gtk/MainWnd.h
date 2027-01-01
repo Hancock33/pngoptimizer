@@ -32,6 +32,7 @@ class MainWnd : public Window
 {
 public:
 	Event1<const StringArray&> FilesDropped; // [filePaths]
+	Event0 CancelRequested;
 
 public:
 	MainWnd();
@@ -42,6 +43,7 @@ public:
 private:
 	Button m_btHamburger;
 	Button m_btClear;
+	WinAction m_actCancel;
 	WinAction m_actPreferences;
 	WinAction m_actAbout;
 	TraceCtl m_traceCtl;
@@ -49,6 +51,7 @@ private:
 
 private:
 	void OnClear();
+	void OnCancel();
 	void OnPreferences();
 	void OnAbout();
 };

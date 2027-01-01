@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PaletteTranslator_Test.cpp" />
+    <ClCompile Include="POBatch_Test.cpp" />
     <ClCompile Include="POEngineSettings_Test.cpp" />
     <ClCompile Include="POEngine_Test.cpp" />
     <ClCompile Include="stdafx.cpp">
