@@ -4,6 +4,19 @@ Graphical and command-line tools that optimise PNG files and convert other lossl
 
 **PNG files are optimised in place. In the graphical application, turn on "Back up old PNG files" to keep the originals.**
 
+## Differences from upstream
+
+This is a fork of [hadrien-psydk/pngoptimizer](https://github.com/hadrien-psydk/pngoptimizer), starting from version 2.7.
+
+| Area | Upstream 2.7 | This fork (2.7.1) |
+| --- | --- | --- |
+| Batches | One file at a time | Several files at once, set with the "Jobs" option or `-Jobs` |
+| Cancelling | Not available | Esc or the menu in the graphical application |
+| Writing files | The new file is written straight to its destination | Written to a temporary file first, then swapped into place |
+| Closing during a batch (Windows) | Does not wait for the batch | Waits for the files in progress |
+| Spelling | American English | British English. Setting names and command-line options are unchanged |
+| Builds | No GitHub workflow | Built and tested on Windows and Linux, with releases from `v` tags |
+
 ## Features
 
 | Feature | Details |
