@@ -9,6 +9,8 @@
 - new: an optimization can be cancelled with Esc or the menu
 - fixed: closing the window during an optimization could leave files missing
 - changed: the automatic "Jobs" count depends on the size of the images
+- fixed: interrupting the program could leave a file damaged or only present as
+  its backup, files are now written completely before they replace the old ones
 
 -----------------
 2021-11 (2.7)

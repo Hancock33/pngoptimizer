@@ -9,6 +9,13 @@
 #include "StringBuilder.h"
 #include "TextEncoding.h"
 
+#if defined(__linux__)
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#endif
+
 namespace chustd {\
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -391,6 +398,116 @@ bool File::Rename(const String& oldName, const String& newName)
 		return false;
 	}
 	return rename(oldName8, newName8) == 0;
+#endif
+}
+
+///////////////////////////////////////////////////////////////////////////////
+bool File::Replace(const String& newFilePath, const String& filePath, const String& backupFilePath)
+{
+	bool isDir = false, readOnly = false;
+	const bool exists = GetFileAttributes(filePath, isDir, readOnly);
+	if( exists && (isDir || readOnly) )
+	{
+		return false;
+	}
+	const bool backup = exists && !backupFilePath.IsEmpty();
+	if( backup && Exists(backupFilePath) && !Delete(backupFilePath) )
+	{
+		return false;
+	}
+
+#if defined(_WIN32)
+	// Make sure the content is on the disk before it takes the place of the old one
+	HANDLE handle = CreateFileW(newFilePath.GetBuffer(), GENERIC_WRITE, 0, nullptr,
+		OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if( handle == INVALID_HANDLE_VALUE )
+	{
+		return false;
+	}
+	const BOOL flushed = FlushFileBuffers(handle);
+	CloseHandle(handle);
+	if( !flushed )
+	{
+		return false;
+	}
+
+	if( exists )
+	{
+		// Keeps the permissions and attributes of the old file
+		if( ReplaceFileW(filePath.GetBuffer(), newFilePath.GetBuffer(),
+			backup ? backupFilePath.GetBuffer() : nullptr, REPLACEFILE_IGNORE_MERGE_ERRORS,
+			nullptr, nullptr) )
+		{
+			return true;
+		}
+		// Not supported by all file systems
+		if( backup && !Exists(backupFilePath) && !Copy(filePath, backupFilePath) )
+		{
+			return false;
+		}
+	}
+	return MoveFileExW(newFilePath.GetBuffer(), filePath.GetBuffer(),
+		MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != FALSE;
+
+#elif defined(__linux__)
+	char newPath8[PATH_MAX];
+	char path8[PATH_MAX];
+	char backupPath8[PATH_MAX];
+	if( !newFilePath.ToUtf8Z(newPath8) || !filePath.ToUtf8Z(path8) )
+	{
+		return false;
+	}
+	const char* targetPath = path8;
+	char resolved[PATH_MAX];
+
+	struct stat st;
+	const bool hasStat = exists && stat(path8, &st) == 0;
+
+	// Make sure the content is on the disk before it takes the place of the old one
+	const int fd = open(newPath8, O_WRONLY);
+	if( fd < 0 )
+	{
+		return false;
+	}
+	if( hasStat )
+	{
+		// Only possible for the owner or root, not an error otherwise
+		if( fchown(fd, st.st_uid, st.st_gid) != 0 ) {}
+		fchmod(fd, st.st_mode & 07777);
+	}
+	const bool flushed = fsync(fd) == 0;
+	close(fd);
+	if( !flushed )
+	{
+		return false;
+	}
+
+	if( backup )
+	{
+		if( !backupFilePath.ToUtf8Z(backupPath8) )
+		{
+			return false;
+		}
+		// A second name for the old content, or a copy if the file system cannot do that
+		if( link(path8, backupPath8) != 0 )
+		{
+			if( !Copy(filePath, backupFilePath) )
+			{
+				return false;
+			}
+			struct stat stBackup;
+			if( !hasStat || stat(backupPath8, &stBackup) != 0 || stBackup.st_size != st.st_size )
+			{
+				return false;
+			}
+		}
+	}
+	else if( exists && realpath(path8, resolved) )
+	{
+		// Write through a symbolic link instead of replacing it
+		targetPath = resolved;
+	}
+	return rename(newPath8, targetPath) == 0;
 #endif
 }
 

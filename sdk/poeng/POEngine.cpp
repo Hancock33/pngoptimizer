@@ -599,6 +599,7 @@ bool POEngine::DumpBestResultToFile(const OptiTarget& target, OptiInfo& optiInfo
 		// Thus we need to compare the content, which is done by looking at the signatures.
 
 		if( target.filePath == target.srcInfo.filePath
+			&& target.backupPath.IsEmpty()
 			&& target.srcInfo.fileSize == sizeToDump
 		 	&& !optiInfo.srcSignature.IsEmpty() )
 		{
@@ -622,8 +623,11 @@ bool POEngine::DumpBestResultToFile(const OptiTarget& target, OptiInfo& optiInfo
 			}
 		}
 
+		// Write next to the target, then swap, so an interruption cannot leave a partial file
+		const String tmpFilePath = target.filePath + ".po-tmp";
+
 		File file;
-		if( !file.Open(target.filePath, File::modeWrite) )
+		if( !file.Open(tmpFilePath, File::modeWrite) )
 		{
 			AddError(k_szCannotWriteOnDevice);
 			return false;
@@ -632,6 +636,8 @@ bool POEngine::DumpBestResultToFile(const OptiTarget& target, OptiInfo& optiInfo
 		int32 written = file.Write(dmf.GetContent().GetReadPtr(), sizeToDump);
 		if( written != sizeToDump )
 		{
+			file.Close();
+			File::Delete(tmpFilePath);
 			AddError(k_szCannotWriteUncomplete);
 			return false;
 		}
@@ -645,6 +651,13 @@ bool POEngine::DumpBestResultToFile(const OptiTarget& target, OptiInfo& optiInfo
 			file.SetLastWriteTime(m_originalFileWriteTime);
 		}
 		file.Close();
+
+		if( !File::Replace(tmpFilePath, target.filePath, target.backupPath) )
+		{
+			File::Delete(tmpFilePath);
+			AddError(k_szCannotWriteOnDevice);
+			return false;
+		}
 	}
 	else
 	{
@@ -1773,6 +1786,15 @@ bool POEngine::InsertCleanOriginalPngAsResult(IFile& file, PngSignature& oriSign
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 bool POEngine::OptimizeFileDiskNoBackup(const String& filePath, const String& newFilePath, OptiInfo& optiInfo)
 {
+	return OptimizeFile(filePath, newFilePath, String(), optiInfo);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// If backupPath is not empty, it receives the file replaced by newFilePath (private)
+///////////////////////////////////////////////////////////////////////////////////////////////////
+bool POEngine::OptimizeFile(const String& filePath, const String& newFilePath, const String& backupPath,
+                            OptiInfo& optiInfo)
+{
 	m_astrErrors.SetSize(0);
 	m_resultmgr.Reset();
 	m_originalFileWriteTime = DateTime();
@@ -1798,6 +1820,7 @@ bool POEngine::OptimizeFileDiskNoBackup(const String& filePath, const String& ne
 	}
 
 	OptiTarget target(newFilePath);
+	target.backupPath = backupPath;
 
 	// The source data is a file, set the source information field of the target struct
 	target.srcInfo.filePath = filePath;
@@ -2215,10 +2238,10 @@ bool POEngine::OptimizeFileDisk(const String& filePath, const String& displayDir
 
 	strDirOnly = FilePath::AddSeparator(strDirOnly);
 
-	String oldFilePath;
 	String newFilePath;
+	String backupFilePath;
 
-	// If the source file is a PNG, we rename that source file with a "_" at the beginning of its name
+	// If the source file is a PNG, it is replaced, and may be kept with a "_" at the beginning of its name
 	if( fileExt == "png" || fileExt == "apng" )
 	{
 		if( srcIsReadOnly )
@@ -2228,51 +2251,22 @@ bool POEngine::OptimizeFileDisk(const String& filePath, const String& displayDir
 			return false;
 		}
 
+		newFilePath = filePath;
 		if( m_settings.backupOldPngFiles )
 		{
-			String backupFilePath = strDirOnly + "_" + strNameOnly;
-
-			// Delete a possible previous backup file
-			if( File::Exists(backupFilePath) )
-			{
-				if( !File::Delete(backupFilePath) )
-				{
-					// We cannot delete the old backup file, we stop here
-					AddError(k_szCannotPerformBackup);
-					return false;
-				}
-			}
-
-			if( File::Rename(filePath, backupFilePath) )
-			{
-				// Rename possible
-				oldFilePath = backupFilePath;
-				newFilePath = filePath;
-			}
-			else
-			{
-				// We cannot rename for unknown reason
-				AddError(k_szCannotPerformBackupRenameFailed);
-				return false;
-			}
-		}
-		else
-		{
-			oldFilePath = filePath;
-			newFilePath = filePath;
+			backupFilePath = strDirOnly + "_" + strNameOnly;
 		}
 	}
 	else
 	{
 		// Not a PNG file
-		oldFilePath = filePath;
 		newFilePath = strDirOnly + FilePath::RemoveExtension(strNameOnly) + ".png";
 	}
 
 	// TMP DEBUG : to compare size before and after, uncomment the line above
 	//newFilePath = File::AddFileNamePrefix(newFilePath, "optimized-");
 
-	if( !OptimizeFileDiskNoBackup(oldFilePath, newFilePath, optiInfo) )
+	if( !OptimizeFile(filePath, newFilePath, backupFilePath, optiInfo) )
 	{
 		return false;
 	}

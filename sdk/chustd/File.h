@@ -75,6 +75,12 @@ public:
 	// Performs a file copy, returns true if the copy occured
 	static bool Copy(const String& srcFilePath, const String& dstFilePath);
 
+	// Puts newFilePath in place of filePath, which may not exist yet. At any moment, filePath is
+	// either the old content or the new one, never a partial file.
+	// If backupFilePath is not empty, it receives the old content, replacing a previous backup.
+	// On failure, filePath keeps its content and newFilePath may remain.
+	static bool Replace(const String& newFilePath, const String& filePath, const String& backupFilePath);
+
 	// Gets the drive part of a path (the result can be empty if no drive name is in the path)
 	static String GetDrive(const String& filePath);
 

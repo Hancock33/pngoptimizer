@@ -179,3 +179,28 @@ TEST(POBatch, CancelDuringBatchFinishesCurrentFileOnly)
 	ASSERT_TRUE( run.m_engine.OptimizeMultiFilesDisk(run.m_paths) );
 	ASSERT_FALSE( run.IsUntouched(2) );
 }
+
+TEST(POBatch, BackupKeepsOriginalAndNoTemporaryFileRemains)
+{
+	BatchRun run(1);
+	run.m_engine.m_settings.backupOldPngFiles = true;
+	for(int pass = 0; pass < 2; ++pass) // The second pass replaces the backups
+	{
+		const int64 sizeBefore = SizeOf(run.m_paths[0]);
+		ASSERT_TRUE( run.m_engine.OptimizeMultiFilesDisk(run.m_paths) );
+		ASSERT_EQ(sizeBefore, SizeOf("batch_tmp/_a.png"));
+		ASSERT_EQ(-1, SizeOf("batch_tmp/a.png.po-tmp"));
+		ASSERT_TRUE( SizeOf(run.m_paths[0]) > 0 );
+	}
+}
+
+TEST(POBatch, FailedFileIsLeftInPlace)
+{
+	BatchRun run(1);
+	run.m_engine.m_settings.backupOldPngFiles = true;
+	ASSERT_TRUE( WriteBytes(run.m_paths[0], k_png, 20) ); // Truncated
+	ASSERT_FALSE( run.m_engine.OptimizeMultiFilesDisk(run.m_paths) );
+	ASSERT_EQ(20, SizeOf(run.m_paths[0]));
+	ASSERT_EQ(-1, SizeOf("batch_tmp/_a.png"));
+	ASSERT_EQ(-1, SizeOf("batch_tmp/a.png.po-tmp"));
+}

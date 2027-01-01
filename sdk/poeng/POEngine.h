@@ -151,6 +151,7 @@ private:
 		enum class Type { Stdout, File, Memory };
 		Type   type;
 		String filePath;
+		String backupPath; // Empty for no backup
 		void*  buf;
 		int    bufCapacity;
 
@@ -174,6 +175,9 @@ private:
 	};
 
 private:
+	bool OptimizeFile(const chustd::String& filePath, const chustd::String& newFilePath,
+	                  const chustd::String& backupPath, OptiInfo& optiInfo);
+
 	struct MultiOptiInfo
 	{
 		int optiCount;
