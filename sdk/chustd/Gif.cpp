@@ -1045,7 +1045,7 @@ String Gif::GetLastErrorString() const
 		return "Not a GIF file";
 
 	case Gif::errBadEntryInStringTable:
-		return "Bad entry in string table (file may by corrupted)";
+		return "Bad entry in string table (file may be corrupted)";
 	
 	case Gif::errBadGifVersion:
 		return "Bad GIF version, should be 87a or 89a";

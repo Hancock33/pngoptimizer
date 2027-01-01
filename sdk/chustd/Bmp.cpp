@@ -861,10 +861,10 @@ String Bmp::GetLastErrorString() const
 		return "Bad header size";
 
 	case Bmp::errUnconsistentDepthAndCompression:
-		return "Unconsistent depth and compression";
+		return "Inconsistent depth and compression";
 
 	case Bmp::errUnconsistentDepthAndColorCount:
-		return "Unconsistent depth and colour count";
+		return "Inconsistent depth and colour count";
 
 	case Bmp::errUnsupportedCompressionFormat:
 		return "Unsupported compression format";
@@ -873,7 +873,7 @@ String Bmp::GetLastErrorString() const
 		return "Unsupported bitfields format";
 
 	case Bmp::errDepthNotSupported:
-		return "Depth not supported (accepted : 32, 24, 16, 8, 4, 1) for BMP files";
+		return "Depth not supported (accepted: 32, 24, 16, 8, 4, 1) for BMP files";
 
 	case Bmp::errUnexpectedEndOfFile:
 		return "Unexpected end of file";

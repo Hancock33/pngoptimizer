@@ -23,12 +23,12 @@ Version   : 2.7.1
 Home page : http://psydk.org/pngoptimizer
 Contact   : pngoptimizer@psydk.org
 
-This is the command line version of PngOptimizer.
-Please report to the PngOptimizer Readme.txt file for more information.
+This is the command-line version of PngOptimizer.
+Please refer to the PngOptimizer Readme.txt file for more information.
 
-Run pngoptimizercl with no argument to display the usage.
+Run pngoptimizercl with no arguments to display the usage.
 
-== About KeepBackgroundColor option ==
+== About the KeepBackgroundColor option ==
 
 By default, PngOptimizerCL will remove any background colour information found in a PNG (bkGD chunk).
 If the option is provided, the background colour information will be kept.
@@ -37,12 +37,12 @@ KeepBackgroundColor can also receive an argument:
 
 - Use KeepBackgroundColor:R (or 0) to remove any background colour information (same as no KeepBackgroundColor option)
 - Use KeepBackgroundColor:K (or 1) to keep background colour information if present (default argument)
-- Use KeepBackgroundColor:F (or 2) to force a background colour. The colour is specificed with
+- Use KeepBackgroundColor:F (or 2) to force a background colour. The colour is specified with
   the BkColor option and a colour in hexadecimal RGB format. Example:
 
 pngoptimizercl -file:"myfile.png" -KeepBackgroundColor:F -BkColor:FF425A
 
-== About KeepTextualData option ==
+== About the KeepTextualData option ==
 
 By default, PngOptimizerCL will remove any textual data information found in a PNG.
 If the option is provided, the textual information found as tEXt chunks will be kept.
@@ -50,14 +50,14 @@ Note that other types of text chunks are currently not supported and will be rem
 
 KeepTextualData can also receive an argument:
 
-- Use KeepTextualData:R (or 0) to remove tXTt chunks (as if no option provided)
-- Use KeepTextualData:K (or 1) to keep tXTt chunks
-- Use KeepTextualData:F (or 2) to remove all tXTt chunks and force one, using a key/data pair provided
+- Use KeepTextualData:R (or 0) to remove tEXt chunks (as if no option were provided)
+- Use KeepTextualData:K (or 1) to keep tEXt chunks
+- Use KeepTextualData:F (or 2) to remove all tEXt chunks and force one, using a key/data pair provided
   with the ForcedTextKeyword and ForcedTextData options. Example:
 
 pngoptimizercl -file:"myfile.png" -KeepTextualData:F -ForcedTextKeyword:Author -ForcedTextData:"Hadrien Nilsson"
 
-== About Jobs option ==
+== About the Jobs option ==
 
 By default, PngOptimizerCL optimises several files at the same time, depending on the number of
 processors, the available memory and the size of the largest image. Messages are still displayed in the order of the files.
@@ -68,11 +68,11 @@ processors, the available memory and the size of the largest image. Messages are
 
 pngoptimizercl -file:"*.png" -Jobs:4
 
-== About KeepFrameControl option ==
+== About the KeepFrameControl option ==
 
 With an APNG file, you can change the play speed by changing the fcTL chunk delay_num and delay_den:
 - Use KeepFrameControl:K (or 1) to keep the fcTL chunk as-is (default argument)
 - Use KeepFrameControl:F (or 2) with -ForcedDelayNumerator:XX and -ForcedDelayDenominator:YY.
-  XX/YY being a fraction of a second. For example, -ForcedDelayNumerator:1 -ForcedDelayDenominator:30 means
+  XX/YY is a fraction of a second. For example, -ForcedDelayNumerator:1 -ForcedDelayDenominator:30 means
   the animation will play at 30 frames per second.
 

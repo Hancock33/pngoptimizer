@@ -73,9 +73,9 @@ static void WriteHelp()
 	Console::WriteLine("Usage:  pngoptimizercl (FILE [FILE2 [FILE3...]] | -file:\"yourfile.png\" | -stdio) [-recurs]");
 	POEngineSettings::WriteArgvUsage("  ");
 	Console::WriteLine("");
-	Console::WriteLine("-file option specifies a file pattern to match files to be read from and written to.");
+	Console::WriteLine("The -file option specifies a file pattern to match files to be read from and written to.");
 	Console::WriteLine("      To be used when no specific file path is given.");
-	Console::WriteLine("-stdio option specifies that the input will be read from stdin and the");
+	Console::WriteLine("The -stdio option specifies that the input will be read from stdin and the");
 	Console::WriteLine("       result will be written to stdout.");
 	Console::WriteLine("-recurs is valid only if the -file option is specified.");
 	Console::WriteLine("");

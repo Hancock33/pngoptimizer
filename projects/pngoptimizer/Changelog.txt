@@ -11,7 +11,7 @@
 - changed: the automatic "Jobs" count depends on the size of the images
 - fixed: interrupting the program could leave a file damaged or only present as
   its backup, files are now written completely before they replace the old ones
-- changed: British English spelling
+- changed: British English spelling and grammar fixes
 
 -----------------
 2021-11 (2.7)

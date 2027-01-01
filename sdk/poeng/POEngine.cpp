@@ -21,7 +21,7 @@ const char k_szUnsupportedPixelFormat[]   = "Unsupported pixel format";
 const char k_szCannotLoadFile[]             = "Cannot load file";
 const char k_szFileTooLarge[]               = "File is too large";
 const char k_szUnsupportedFileFormat[]      = "Unsupported file format";
-const char k_szNotEnoughMemoryToConvertTo24Bits[] = "Not enough memory to convert to 24 bits";
+const char k_szNotEnoughMemoryToConvertTo24Bits[] = "Not enough memory to convert to 24-bit";
 
 const char k_szPathDoesNotExist[]        = "Path does not exist";
 const char k_szFileIsReadOnly[]          = "File is read-only";

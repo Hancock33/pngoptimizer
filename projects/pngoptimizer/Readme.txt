@@ -23,9 +23,9 @@ Version   : 2.7.1
 Home page : http://psydk.org/pngoptimizer
 Contact   : pngoptimizer@psydk.org
 
-Contributions :
+Contributions:
 - PngOptimizer icon by Guillaume Schaeffer
-- Beta testing, bug reports : many friends & contributors, thanks for all!
+- Beta testing, bug reports: many friends & contributors, thanks for all!
 
 Thank you for downloading PngOptimizer. If you like PngOptimizer, please
 consider making a donation through the PayPal button on the home page.
@@ -35,34 +35,34 @@ The source code can be downloaded from the PngOptimizer home page.
 -----------------------------------------------------------------------------
 == Purpose ==
 
-The goals of PngOptimizer are :
+The goals of PngOptimizer are:
 - to clean PNG files of useless information, or wrong information
 - to make PNG files smaller
 - to convert other lossless image formats to PNG
 - to create a PNG file from a screenshot and make it easily available
-- to perform all those tasks in the simpliest and the most productive way
+- to perform all those tasks in the simplest and most productive way
 
 == Usage ==
 
-To clean, convert and optimise image files :
- Drop files from the file explorer into PngOptimizer main window. The files
+To clean, convert and optimise image files:
+ Drop files from the file explorer into the PngOptimizer main window. The files
  are converted and optimised immediately. If the compression of a PNG cannot
- be improved, the file will be just cleaned.
+ be improved, the file will just be cleaned.
 
-To paste a screenshot :
+To paste a screenshot:
  Press PrintScreen or Alt+PrintScreen, then press Ctrl+V or Shift+Insert in
- PngOptimizer main window. You can then double-click on the created link to
+ the PngOptimizer main window. You can then double-click on the created link to
  view the result, and drag the link to another application.
 
 To stop an optimisation, press Escape or choose "Cancel optimisation" in the
  context menu. The files being optimised are finished, the others are left
  untouched. Closing the window does the same, then closes.
 
-For advanced PNG options, perform a right click to display a context menu.
+For advanced PNG options, right-click to display the context menu.
 
 == PNG options ==
 
-* Backup old PNG files *
+* Back up old PNG files *
  If you are not confident enough with PngOptimizer, this option lets you
  rename your old PNG files with an underscore ( _ ) at the beginning of their
  name. Otherwise the previous file is replaced by the optimised one.
@@ -75,22 +75,22 @@ For advanced PNG options, perform a right click to display a context menu.
 
  This is intended for Web developers dealing with Internet Explorer 6.
 
- Let's say you have an image with two colours, the first colour is a totally
- opaque black, and the second one is totally transparent, then this image is
+ Let's say you have an image with two colours: the first is a totally
+ opaque black, and the second one is totally transparent. This image is
  a good candidate for a GreyScale PNG with 1 bit per pixel and a chunk that
  says that white means total transparency.
 
- Internet Explorer 6 is unable to display correctly those kinds of PNG. That
+ Internet Explorer 6 is unable to display those kinds of PNG correctly. This
  option lets you avoid this kind of optimisation.
 
 * Ignore animated GIFs *
 
  If a GIF is animated, PngOptimizer will convert it to APNG (Animated PNG).
- If you enable this option, PngOptimzer will ignore the file.
+ If you enable this option, PngOptimizer will ignore the file.
 
 * Keep file date *
 
- When enabled, reuse the file date (Last modification date) of the original file
+ When enabled, this reuses the file date (last modification date) of the original file
  for the new file.
 
 * Background colour (bkGD chunk) *
@@ -102,11 +102,11 @@ For advanced PNG options, perform a right click to display a context menu.
  colour specified in the PNG.
 
  You can choose to remove, keep, or force a background colour. Note that
- forcing a background colour is limited to PNGs which are in 32 bits RGBA.
+ forcing a background colour is limited to PNGs which are in 32-bit RGBA.
 
 * Textual data (tEXt chunk) *
 
- This option lets you remove all, keep all or force one textual data.
+ This option lets you remove all, keep all or force one item of textual data.
 
 * Physical pixel dimensions (pHYs chunk) *
 
@@ -118,8 +118,8 @@ For advanced PNG options, perform a right click to display a context menu.
 
  When you drop several files, PngOptimizer optimises more than one of them at
  once. With 0 (the default), the number is chosen from the number of processors,
- the available memory and the size of the largest image. Enter a number from 1 to 64 to set it yourself, 1
- meaning one file after the other. Higher numbers use more memory. A single
+ the available memory and the size of the largest image. Enter a number
+ from 1 to 64 to set it yourself; 1 means one file after the other. Higher numbers use more memory. A single
  file is not optimised any faster.
 
  This is saved as "Jobs" in the [Engine] section of PngOptimizer.ini.
@@ -128,17 +128,17 @@ For advanced PNG options, perform a right click to display a context menu.
 
 * Paste screenshot
 
- If you prefer using the menu than a shortcut key, this item is for you.
+ If you prefer using the menu rather than a shortcut key, this item is for you.
 
-* Show screenshots directory
+* Show screenshot directory
 
- Opens a file explorer window showing the screenshots directory.
+ Opens a file explorer window showing the screenshot directory.
 
-* Screenshots options
+* Screenshot options
 
- Opens a dialog box to set screenshots options :
+ Opens a dialog box to set screenshot options:
 
-  - the screenshots location : the temporary directory in your profile
+  - the screenshot location: the temporary directory in your profile
     directory or a specific location.
 
   - an option to feed the optimisation engine with the screenshots you make.
@@ -150,16 +150,16 @@ For advanced PNG options, perform a right click to display a context menu.
     a new file name with an incremented index. For example: file 1.png, file 2.png...
 
 
-== Where are stored PngOptimizer settings ? ==
+== Where are PngOptimizer settings stored? ==
 
-By default, the settings are stored into a file in your user profile directory.
-For example :
+By default, the settings are stored in a file in your user profile directory.
+For example:
 C:\Documents and Settings\Joe\Application Data\PngOptimizer\PngOptimizer.ini
 
 If a PngOptimizer.ini file is present in the PngOptimizer.exe directory, that
 .ini file will be used instead and no specific directory will be created in
 your user profile directory. This way you can carry PngOptimizer along with
-your settings on a portable storage, like an USB stick.
+your settings on a portable storage, such as a USB stick.
 
 Before PngOptimizer 1.6, the settings were stored in the registry. If you
 were using older versions of PngOptimizer, you can clean your registry by
@@ -169,15 +169,15 @@ deleting the key HKEY_CURRENT_USER\Software\Darken Utilities.
 == Some notes about the optimisation engine ==
 
 When optimising, PngOptimizer tries to decrease the number of bits per pixel.
-It means that a 32 bits image may become a 24 bits image, a 24 bits image
-may become a 8 bits indexed image, a 8 bits indexed image may become a
-4 bits indexed image...
+It means that a 32-bit image may become a 24-bit image, a 24-bit image
+may become an 8-bit indexed image, an 8-bit indexed image may become a
+4-bit indexed image...
 
 What PngOptimizer specifically avoids is increasing the number of bits per
-pixels when transparency is involved. For example, an indexed image will not
-be converted to a 32 bits image even if it can lead to a better compression.
+pixel when transparency is involved. For example, an indexed image will not
+be converted to a 32-bit image even if it can lead to better compression.
 
-The reason is that when you have a bunch a transparent indexed PNG files, you
+The reason is that when you have a bunch of transparent indexed PNG files, you
 usually want to keep them indexed so they can still be displayed correctly in
 Internet Explorer 6.
 
