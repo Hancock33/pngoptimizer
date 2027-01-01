@@ -2,6 +2,17 @@
 
 Graphical and command-line tools to optimise PNGs and convert other lossless formats (GIF, BMP, TGA) into optimised PNGs.
 
+## Features
+
+ * Optimises and cleans PNG and APNG files, and converts GIF, BMP and TGA files to PNG
+ * Optimises several files at the same time. The number is chosen automatically, or set with the
+   "Jobs" option
+ * A batch can be cancelled in the graphical application, with Esc or from the menu
+ * Output files are written completely before they replace the old ones
+
+See the [PngOptimizer](projects/pngoptimizer/Readme.txt) and
+[PngOptimizerCL](projects/pngoptimizercl/Readme.txt) Readme files for the options.
+
 ## How to build
 
 ### Linux:
@@ -34,13 +45,27 @@ On Linux, `make` accepts other targets: clean, run, install, uninstall, cov. Ope
 For PngOptimizerCL, do the same except that you should change directory to projects/pngoptimizercl instead.
 
 ### Windows
- 1. Use Microsoft Visual Studio 2019 and open projects/pngoptimizer/PngOptimizer.sln
+ 1. Use Microsoft Visual Studio 2019, or a later version with the v142 (VS 2019) build tools, and open projects/pngoptimizer/PngOptimizer.sln
  2. Build the solution, in either Debug or Release mode, and for Win32 (x86) or x64.
 
 The final build result, PngOptimizer.exe, is located in the Win32-Debug, Win32-Release,
 x64-Debug or x64-Release sub-directory of the PngOptimizer directory.
 
-For PngOptimizerCL, do the same except that you should change directory to projects/pngoptimizercl instead.
+For PngOptimizerCL, open projects/pngoptimizercl/PngOptimizerCL.sln instead.
+
+## Unit tests
+On Linux, run `bash unit_tests/run-all.sh`.
+
+On Windows, build unit_tests/chustd_ut/chustd_ut.sln and unit_tests/poeng_ut/poeng_ut.sln, then run
+each program from its own unit_tests directory, as the tests use relative paths.
+
+## Continuous integration
+The [Build workflow](.github/workflows/windows.yml) runs on GitHub for every push and pull request.
+It builds and tests on Windows (x64 and x86) and Linux. The Windows builds can be downloaded from
+the workflow run.
+
+Pushing a tag starting with `v`, such as `v2.7.1`, creates a GitHub release with the Windows builds.
+The release does not wait for the Linux build, so check that it passes first.
 
 ### Build directories
 The SDK libraries have subdirectories where build files are stored:
