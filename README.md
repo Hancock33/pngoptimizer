@@ -17,16 +17,6 @@ This is a fork of [hadrien-psydk/pngoptimizer](https://github.com/hadrien-psydk/
 | Spelling | American English | British English. Setting names and command-line options are unchanged |
 | Builds | No GitHub workflow | Built and tested on Windows and Linux, with releases from `v` tags |
 
-## Features
-
-| Feature | Details |
-| --- | --- |
-| Input formats | PNG, APNG, GIF (animated GIFs become APNG), BMP, TGA |
-| Several files at once | The number is chosen automatically, or set with the "Jobs" option |
-| Cancelling | Graphical application: Esc or the menu. Files in progress are finished |
-| Safe writing | An output file is written completely before it replaces the old one |
-| Chunk options | Keep, remove or force the background colour, textual data and pixel dimensions |
-
 ## Usage
 
 ### Graphical application
