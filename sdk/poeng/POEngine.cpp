@@ -2220,7 +2220,7 @@ bool POEngine::OptimizeFileDisk(const String& filePath, const String& displayDir
 	// Write the waiting message during the optimization
 	if( fileExt == "png" || fileExt == "apng" )
 	{
-		PrintText("Optimizing ", TT_ActionVerb);
+		PrintText("Optimising ", TT_ActionVerb);
 	}
 	else
 	{
@@ -2385,7 +2385,7 @@ bool POEngine::OptimizeMultiFilesDisk(const StringArray& filePaths, const String
 	if( skippedCount > 0 )
 	{
 		AddError("Cancelled");
-		PrintText("-- Cancelled --  " + String::FromInt(skippedCount) + " file(s) not optimized ", TT_BatchDoneFail);
+		PrintText("-- Cancelled --  " + String::FromInt(skippedCount) + " file(s) not optimised ", TT_BatchDoneFail);
 		PrintSizeChange(multiOptiInfo.sizeBefore, multiOptiInfo.sizeAfter, false);
 	}
 	else if( multiOptiInfo.optiCount > 1 )
@@ -2980,7 +2980,7 @@ Color POEngine::ColorFromTextType(TextType tt, bool darkTheme)
 		{ {  0,   0,   0}, {  0,   0,   0} }, // Last
 	};
 	static const int colorCount = sizeof(colors) / (sizeof(Color) * 2);
-	static_assert(colorCount == (TT_Last + 1), "Color count mismatch");
+	static_assert(colorCount == (TT_Last + 1), "Colour count mismatch");
 	const int index0 = static_cast<int>(tt);
 	if( !(0 <= index0 && index0 < colorCount) )
 	{

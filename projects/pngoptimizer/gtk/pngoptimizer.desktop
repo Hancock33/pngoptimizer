@@ -2,8 +2,8 @@
 Version=2.7.1
 Type=Application
 Name=PngOptimizer
-GenericName=Image Optimizer
-Comment=Optimize PNG files, convert other lossless image formats to PNG.
+GenericName=Image Optimiser
+Comment=Optimise PNG files, convert other lossless image formats to PNG.
 Comment[fr]=Optimise vos fichiers PNG, convertit d'autres formats d'image sans perte en PNG.
 Exec=pngoptimizer %F
 Terminal=false

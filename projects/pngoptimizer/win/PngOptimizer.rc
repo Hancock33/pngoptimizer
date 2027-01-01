@@ -7,7 +7,7 @@ IDR_MENU MENU
 {
     POPUP "PngOptimizer Menu"
     {
-        MENUITEM "Cancel optimization\tEsc", IDM_CANCEL
+        MENUITEM "Cancel optimisation\tEsc", IDM_CANCEL
         MENUITEM "PNG options...", IDM_PNGOPTIONS
         MENUITEM SEPARATOR
         MENUITEM "Paste screenshot\tCtrl+V", IDM_PASTEFROMCLIPBOARD
@@ -61,7 +61,7 @@ FONT 8, "MS Shell Dlg", 0, 0, 1
     AUTOCHECKBOX    "Avoid grey + simple transparency (IE6 Bug)", IDC_CHECK_AVOIDGREYWITHSIMPLETRANSPARENCY, 7, 36, 156, 10
     AUTOCHECKBOX    "Ignore animated GIFs", IDC_CHECK_IGNOREANIMATEDGIFS, 7, 51, 156, 10
     AUTOCHECKBOX    "Keep file date", IDC_CHECK_KEEPFILEDATE, 7, 66, 89, 8
-    GROUPBOX        "Background color [bKGD]", IDC_GROUP_BKGD, 7, 83, 206, 66
+    GROUPBOX        "Background colour [bKGD]", IDC_GROUP_BKGD, 7, 83, 206, 66
     AUTORADIOBUTTON "Remove", IDC_RADIO_BKCOLOR_REMOVE, 18, 97, 42, 10, WS_TABSTOP
     AUTORADIOBUTTON "Keep (32 bits RGBA only)", IDC_RADIO_BKCOLOR_KEEP, 18, 113, 96, 8, WS_TABSTOP
     AUTORADIOBUTTON "Force (32 bits RGBA only)", IDC_RADIO_BKCOLOR_FORCE, 18, 129, 97, 8, WS_TABSTOP
@@ -87,7 +87,7 @@ FONT 8, "MS Shell Dlg", 0, 0, 1
     LTEXT           L"\x00D7", IDC_STATIC_MULT2, 112, 270, 8, 8, SS_LEFT
     EDITTEXT        IDC_EDIT_PPIY, 120, 268, 40, 12, ES_AUTOHSCROLL | ES_NUMBER
     LTEXT           "p. per inch", IDC_STATIC, 166, 269, 43, 8, SS_LEFT
-    LTEXT           "Files optimized at the same time (0 = automatic)", IDC_STATIC, 7, 298, 165, 8, SS_LEFT
+    LTEXT           "Files optimised at the same time (0 = automatic)", IDC_STATIC, 7, 298, 165, 8, SS_LEFT
     EDITTEXT        IDC_EDIT_JOBS, 183, 296, 30, 12, ES_AUTOHSCROLL | ES_NUMBER
     DEFPUSHBUTTON   "OK", IDOK, 110, 315, 50, 14
     PUSHBUTTON      "Cancel", IDCANCEL, 167, 315, 50, 14
@@ -104,7 +104,7 @@ FONT 8, "MS Shell Dlg", 0, 0, 1
     AUTORADIOBUTTON "Custom", IDC_RADIO_CUSTOM, 17, 35, 39, 10, WS_TABSTOP
     PUSHBUTTON      "...", IDC_BUTTON_BROWSE, 214, 48, 24, 14
     GROUPBOX        "Target directory", IDC_STATIC, 7, 6, 235, 65
-    AUTOCHECKBOX    "Maximize compression (smaller file but slower operation)", IDC_CHECK_MAXIMIZECOMPRESSION, 17, 80, 189, 10
+    AUTOCHECKBOX    "Maximise compression (smaller file but slower operation)", IDC_CHECK_MAXIMIZECOMPRESSION, 17, 80, 189, 10
     AUTOCHECKBOX    "Ask for file name", IDC_CHECK_ASKFORFILENAME, 17, 95, 68, 10
     EDITTEXT        IDC_EDIT_DIRECTORY, 17, 48, 194, 14, ES_AUTOHSCROLL
     DEFPUSHBUTTON   "OK", IDOK, 138, 109, 50, 14

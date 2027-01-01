@@ -44,9 +44,9 @@ The goals of PngOptimizer are :
 
 == Usage ==
 
-To clean, convert and optimize image files :
+To clean, convert and optimise image files :
  Drop files from the file explorer into PngOptimizer main window. The files
- are converted and optimized immediately. If the compression of a PNG cannot
+ are converted and optimised immediately. If the compression of a PNG cannot
  be improved, the file will be just cleaned.
 
 To paste a screenshot :
@@ -54,8 +54,8 @@ To paste a screenshot :
  PngOptimizer main window. You can then double-click on the created link to
  view the result, and drag the link to another application.
 
-To stop an optimization, press Escape or choose "Cancel optimization" in the
- context menu. The files being optimized are finished, the others are left
+To stop an optimisation, press Escape or choose "Cancel optimisation" in the
+ context menu. The files being optimised are finished, the others are left
  untouched. Closing the window does the same, then closes.
 
 For advanced PNG options, perform a right click to display a context menu.
@@ -65,7 +65,7 @@ For advanced PNG options, perform a right click to display a context menu.
 * Backup old PNG files *
  If you are not confident enough with PngOptimizer, this option lets you
  rename your old PNG files with an underscore ( _ ) at the beginning of their
- name. Otherwise the previous file is replaced by the optimized one.
+ name. Otherwise the previous file is replaced by the optimised one.
 
 * Keep interlacing *
  Use this option if you do not want PngOptimizer to remove interlacing in
@@ -75,13 +75,13 @@ For advanced PNG options, perform a right click to display a context menu.
 
  This is intended for Web developers dealing with Internet Explorer 6.
 
- Let's say you have an image with two colors, the first color is a totally
+ Let's say you have an image with two colours, the first colour is a totally
  opaque black, and the second one is totally transparent, then this image is
- a good candidate for a GrayScale PNG with 1 bit per pixel and a chunk that
+ a good candidate for a GreyScale PNG with 1 bit per pixel and a chunk that
  says that white means total transparency.
 
  Internet Explorer 6 is unable to display correctly those kinds of PNG. That
- option lets you avoid this kind of optimization.
+ option lets you avoid this kind of optimisation.
 
 * Ignore animated GIFs *
 
@@ -93,16 +93,16 @@ For advanced PNG options, perform a right click to display a context menu.
  When enabled, reuse the file date (Last modification date) of the original file
  for the new file.
 
-* Background color (bkGD chunk) *
+* Background colour (bkGD chunk) *
 
  This is intended for Web developers dealing with Internet Explorer 6.
 
  In Internet Explorer 6, PNG images with an alpha channel are blended by
- default with a grey background color, or if provided, by a background
- color specified in the PNG.
+ default with a grey background colour, or if provided, by a background
+ colour specified in the PNG.
 
- You can choose to remove, keep, or force a background color. Note that
- forcing a background color is limited to PNGs which are in 32 bits RGBA.
+ You can choose to remove, keep, or force a background colour. Note that
+ forcing a background colour is limited to PNGs which are in 32 bits RGBA.
 
 * Textual data (tEXt chunk) *
 
@@ -114,13 +114,13 @@ For advanced PNG options, perform a right click to display a context menu.
  physical size of pixels. Some systems use this information to offer an optimal
  display according to the pixel definition of the screen or printer.
 
-* Files optimized at the same time (Jobs) *
+* Files optimised at the same time (Jobs) *
 
- When you drop several files, PngOptimizer optimizes more than one of them at
+ When you drop several files, PngOptimizer optimises more than one of them at
  once. With 0 (the default), the number is chosen from the number of processors,
  the available memory and the size of the largest image. Enter a number from 1 to 64 to set it yourself, 1
  meaning one file after the other. Higher numbers use more memory. A single
- file is not optimized any faster.
+ file is not optimised any faster.
 
  This is saved as "Jobs" in the [Engine] section of PngOptimizer.ini.
 
@@ -141,7 +141,7 @@ For advanced PNG options, perform a right click to display a context menu.
   - the screenshots location : the temporary directory in your profile
     directory or a specific location.
 
-  - an option to feed the optimization engine with the screenshots you make.
+  - an option to feed the optimisation engine with the screenshots you make.
     When set, you will get smaller files, but you will have to wait longer.
 
   - an option to ask for a screenshot file name when you paste it into
@@ -166,9 +166,9 @@ were using older versions of PngOptimizer, you can clean your registry by
 deleting the key HKEY_CURRENT_USER\Software\Darken Utilities.
 
 
-== Some notes about the optimization engine ==
+== Some notes about the optimisation engine ==
 
-When optimzing, PngOptimizer tries to decrease the number of bits per pixel.
+When optimising, PngOptimizer tries to decrease the number of bits per pixel.
 It means that a 32 bits image may become a 24 bits image, a 24 bits image
 may become a 8 bits indexed image, a 8 bits indexed image may become a
 4 bits indexed image...

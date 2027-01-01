@@ -23,7 +23,7 @@ static const char k_szTitle[] = "PngOptimizer";
 
 // Screenshot comments
 static const char k_szCreating[] = "Creating ";
-static const char k_szCreatingAndOptimizing[] = "Creating & Optimizing ";
+static const char k_szCreatingAndOptimizing[] = "Creating & Optimising ";
 
 ///////////////////////////////////////////////////////////////////////////////
 POApplication::POApplication()

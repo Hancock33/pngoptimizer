@@ -176,7 +176,7 @@ bool MainWnd::Create(GtkApplication* pGtkApp, const char* welcomeMsg)
 	////////////////////////////
 	// Hamburger menu
 	auto menu = g_menu_new();
-  	g_menu_append(menu, "Cancel optimization", "win.cancel");
+  	g_menu_append(menu, "Cancel optimisation", "win.cancel");
   	g_menu_append(menu, "Preferences", "win.preferences");
   	g_menu_append(menu, "About", "win.about");
 	auto popover = gtk_popover_new_from_model(hamburgerButton, G_MENU_MODEL(menu));

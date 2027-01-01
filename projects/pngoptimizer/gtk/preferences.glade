@@ -135,7 +135,7 @@
                   <object class="GtkLabel" id="label_jobs">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="label" translatable="yes">Files optimized at the same time (0 = automatic)</property>
+                    <property name="label" translatable="yes">Files optimised at the same time (0 = automatic)</property>
                   </object>
                 </child>
                 <child>
@@ -322,7 +322,7 @@
               <object class="GtkLabel" id="label1">
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="label" translatable="yes">Background color [bkGD]</property>
+                <property name="label" translatable="yes">Background colour [bkGD]</property>
                 <attributes>
                   <attribute name="style" value="normal"/>
                   <attribute name="weight" value="bold"/>

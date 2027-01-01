@@ -864,7 +864,7 @@ String Bmp::GetLastErrorString() const
 		return "Unconsistent depth and compression";
 
 	case Bmp::errUnconsistentDepthAndColorCount:
-		return "Unconsistent depth and color count";
+		return "Unconsistent depth and colour count";
 
 	case Bmp::errUnsupportedCompressionFormat:
 		return "Unsupported compression format";
@@ -882,7 +882,7 @@ String Bmp::GetLastErrorString() const
 		return "Bad compressed data";
 
 	case Bmp::errTooManyColors:
-		return "Too many colors";
+		return "Too many colours";
 	}
 
 	return ImageFormat::GetLastErrorString();

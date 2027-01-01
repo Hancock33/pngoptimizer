@@ -1496,7 +1496,7 @@ String Png::GetLastErrorString() const
 		return "Invalid bit depth";
 
 	case Png::errBadColorType:
-		return "Invalid or unsupported color format";
+		return "Invalid or unsupported colour format";
 
 	case Png::errBadPixelFormat:
 		return "Invalid pixel format";

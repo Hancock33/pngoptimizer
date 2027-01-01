@@ -1,6 +1,6 @@
 # PngOptimizer ![PngOptimizer logo](projects/pngoptimizer/gtk/logo48.png)
 
-A graphics and command line tools to optimize PNGs and convert other lossless formats (GIF, BMP, TGA) into optimized PNGs.
+A graphics and command line tools to optimise PNGs and convert other lossless formats (GIF, BMP, TGA) into optimised PNGs.
 
 ## How to build
 

@@ -67,8 +67,8 @@ static void WriteHelp()
 {
 	WriteVersion();
 	Console::WriteLine("Copyright \xA9 2002/2027 Hadrien Nilsson - psydk.org");
-	Console::WriteLine("Converts GIF, BMP and TGA files to optimized PNG files.");
-	Console::WriteLine("Optimizes and cleans PNG files.");
+	Console::WriteLine("Converts GIF, BMP and TGA files to optimised PNG files.");
+	Console::WriteLine("Optimises and cleans PNG files.");
 	Console::WriteLine("");
 	Console::WriteLine("Usage:  pngoptimizercl (FILE [FILE2 [FILE3...]] | -file:\"yourfile.png\" | -stdio) [-recurs]");
 	POEngineSettings::WriteArgvUsage("  ");

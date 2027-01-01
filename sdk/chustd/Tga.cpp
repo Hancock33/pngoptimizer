@@ -391,13 +391,13 @@ String Tga::GetLastErrorString() const
 	switch(m_lastError)
 	{
 	case errBadColorMapType:
-		return "Bad color map type (0 or 1 expected)";
+		return "Bad colour map type (0 or 1 expected)";
 	case errUnsupportedFormat:
 		return "Unsupported format";
 	case errUnsupportedColorMapDepth:
-		return "Unsupported color map depth (only 16, 24 and 32 are supported)";
+		return "Unsupported colour map depth (only 16, 24 and 32 are supported)";
 	case errColorMapTooLarge:
-		return "Color map too large (more than 256 colors)";
+		return "Colour map too large (more than 256 colours)";
 	case errBadCompressedData:
 		return "Bad compressed data";
 	}

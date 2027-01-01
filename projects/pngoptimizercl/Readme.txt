@@ -30,15 +30,15 @@ Run pngoptimizercl with no argument to display the usage.
 
 == About KeepBackgroundColor option ==
 
-By default, PngOptimizerCL will remove any background color information found in a PNG (bkGD chunk).
-If the option is provided, the background color information will be kept.
+By default, PngOptimizerCL will remove any background colour information found in a PNG (bkGD chunk).
+If the option is provided, the background colour information will be kept.
 
 KeepBackgroundColor can also receive an argument:
 
-- Use KeepBackgroundColor:R (or 0) to remove any background color information (same as no KeepBackgroundColor option)
-- Use KeepBackgroundColor:K (or 1) to keep background color information if present (default argument)
-- Use KeepBackgroundColor:F (or 2) to force a background color. The color is specificed with
-  the BkColor option and a color in hexadecimal RGB format. Example:
+- Use KeepBackgroundColor:R (or 0) to remove any background colour information (same as no KeepBackgroundColor option)
+- Use KeepBackgroundColor:K (or 1) to keep background colour information if present (default argument)
+- Use KeepBackgroundColor:F (or 2) to force a background colour. The colour is specificed with
+  the BkColor option and a colour in hexadecimal RGB format. Example:
 
 pngoptimizercl -file:"myfile.png" -KeepBackgroundColor:F -BkColor:FF425A
 
@@ -59,12 +59,12 @@ pngoptimizercl -file:"myfile.png" -KeepTextualData:F -ForcedTextKeyword:Author -
 
 == About Jobs option ==
 
-By default, PngOptimizerCL optimizes several files at the same time, depending on the number of
+By default, PngOptimizerCL optimises several files at the same time, depending on the number of
 processors, the available memory and the size of the largest image. Messages are still displayed in the order of the files.
 
-- Use Jobs:N to optimize N files at the same time (64 at most)
+- Use Jobs:N to optimise N files at the same time (64 at most)
 - Use Jobs:0, or leave the option out, to choose the number automatically
-- Use Jobs:1 to optimize files one after the other
+- Use Jobs:1 to optimise files one after the other
 
 pngoptimizercl -file:"*.png" -Jobs:4
 
