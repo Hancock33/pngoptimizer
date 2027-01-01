@@ -345,6 +345,15 @@ LRESULT MainWnd::WndProc(UINT nMsg, WPARAM wParam, LPARAM lParam)
 		OnWmMouseWheel(wParam, lParam);
 		return 0;
 
+	case WM_CLOSE:
+		if( m_pApp->IsJobRunning() )
+		{
+			// Quitting now would leave the files in progress unfinished
+			m_pApp->CloseWhenJobDone();
+			return 0;
+		}
+		return DefWindowProc(m_handle, nMsg, wParam, lParam);
+
 	case WM_DESTROY:
 		{
 			Destroying.Fire();

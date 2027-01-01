@@ -56,7 +56,7 @@ To paste a screenshot :
 
 To stop an optimization, press Escape or choose "Cancel optimization" in the
  context menu. The files being optimized are finished, the others are left
- untouched.
+ untouched. Closing the window does the same, then closes.
 
 For advanced PNG options, perform a right click to display a context menu.
 

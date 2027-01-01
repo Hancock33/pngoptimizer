@@ -28,6 +28,7 @@ static const char k_szCreatingAndOptimizing[] = "Creating & Optimizing ";
 ///////////////////////////////////////////////////////////////////////////////
 POApplication::POApplication()
 {
+	m_closeRequested = false;
 	m_hInstance = nullptr;
 	m_hAccel = nullptr;
 	m_hMutexPngOptimizer = nullptr;
@@ -95,6 +96,22 @@ void POApplication::OnJobDone()
 {
 	m_workingThread.WaitForExit();
 	m_mainwnd.AllowFileDropping(true);
+
+	if( m_closeRequested )
+	{
+		::DestroyWindow(m_mainwnd.GetHandle());
+	}
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+void POApplication::CloseWhenJobDone()
+{
+	if( !m_closeRequested )
+	{
+		m_closeRequested = true;
+		m_mainwnd.WriteLine(L"Closing after the files in progress...", CrFromTc(POEngine::TT_RegularInfo));
+	}
+	m_engine.RequestCancel();
 }
 
 //////////////////////////////////////////////////////////////

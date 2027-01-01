@@ -7,6 +7,7 @@
   [Engine] section of the configuration file (0 for automatic)
 - new: "Jobs" can be set in the options dialog
 - new: an optimization can be cancelled with Esc or the menu
+- fixed: closing the window during an optimization could leave files missing
 - changed: the automatic "Jobs" count depends on the size of the images
 
 -----------------

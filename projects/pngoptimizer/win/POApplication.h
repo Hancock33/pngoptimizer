@@ -25,6 +25,7 @@ public:
 
 	bool IsJobRunning();         // Used by the user interface to know what menus have to be disabled
 	void OnJobDone();            // Received by the main window when the working thread finished its work
+	void CloseWhenJobDone();     // Cancels the job, the window is closed once it is done
 	bool IsBmpAvailable() const; // Used by the user interface to determine the state of the "paste screenshot" menu
 
 	void DumpScreenshot();       // Called by the user interface to create a screenshot
@@ -63,6 +64,7 @@ private:
 	HACCEL         m_hAccel;          // Keyboard shortcut array handle
 	HANDLE         m_hMutexPngOptimizer; // Mutex used to know if a previous instance is running
 	ITaskbarList3* m_pTaskbarList;       // To control the icon display on Vista/Seven
+	bool           m_closeRequested;     // The window was closed while a job was running
 };
 
 ///////////////////////////////////////////////////////////////////////////////
