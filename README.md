@@ -1,102 +1,96 @@
 # PngOptimizer ![PngOptimizer logo](projects/pngoptimizer/gtk/logo48.png)
 
-Graphical and command-line tools to optimise PNGs and convert other lossless formats (GIF, BMP, TGA) into optimised PNGs.
+Graphical and command-line tools that optimise PNG files and convert other lossless formats (GIF, BMP, TGA) into optimised PNG files, running on Windows and Linux. PngOptimizer is by Hadrien Nilsson ([psydk.org](http://psydk.org/pngoptimizer)).
+
+**PNG files are optimised in place. In the graphical application, turn on "Back up old PNG files" to keep the originals.**
 
 ## Features
 
- * Optimises and cleans PNG and APNG files, and converts GIF, BMP and TGA files to PNG
- * Optimises several files at the same time. The number is chosen automatically, or set with the
-   "Jobs" option
- * A batch can be cancelled in the graphical application, with Esc or from the menu
- * Output files are written completely before they replace the old ones
+| Feature | Details |
+| --- | --- |
+| Input formats | PNG, APNG, GIF (animated GIFs become APNG), BMP, TGA |
+| Several files at once | The number is chosen automatically, or set with the "Jobs" option |
+| Cancelling | Graphical application: Esc or the menu. Files in progress are finished |
+| Safe writing | An output file is written completely before it replaces the old one |
+| Chunk options | Keep, remove or force the background colour, textual data and pixel dimensions |
 
-See the [PngOptimizer](projects/pngoptimizer/Readme.txt) and
-[PngOptimizerCL](projects/pngoptimizercl/Readme.txt) Readme files for the options.
+## Usage
 
-## How to build
+### Graphical application
 
-### Linux:
+Drop files or folders onto the window. Right-click it (Windows) or open the menu (Linux) for the options. On Windows:
 
-#### Prerequisites
-Install build tools. On Ubuntu, open a terminal then execute:
- `sudo apt install build-essential`
+| Keys | Action |
+| --- | --- |
+| Ctrl+V / Shift+Insert | Paste a screenshot |
+| Esc | Cancel the optimisation |
+| Ctrl+Delete | Clear the list |
 
-For PngOptimizer, install GTK+ 3 development library:
- `sudo apt install libgtk-3-dev`
+### Command line
 
-#### Quick full build and install
-This option is only available on Linux. Open a terminal then execute:
-  `make`
-  `sudo make install`
+```bash
+pngoptimizercl icon.png
+pngoptimizercl -file:"*.png|*.bmp"
+pngoptimizercl -file:"gfx/" -Jobs:4
+pngoptimizercl -stdio < icon.png > icon2.png
+```
 
-These commands build and install both PngOptimizer and PngOptimizerCL in release mode.
+Run it without arguments to display the usage. All the options are described in the [PngOptimizer](projects/pngoptimizer/Readme.txt) and [PngOptimizerCL](projects/pngoptimizercl/Readme.txt) Readme files.
 
-#### Individual builds
-Individual builds are built in debug mode by default.
- 1. Open a terminal
- 2. Change directory to projects/pngoptimizer/
- 3. Execute command: `make` or `make CONFIG=release`
+## Building on Windows
 
-    These commands build in debug and release configuration respectively.
-    The build results are located in the linux-debug/ or linux-release/ directories.
+Requirements: Visual Studio 2019, or a later version with the v142 (VS 2019) build tools.
 
-On Linux, `make` accepts other targets: clean, run, install, uninstall, cov. Open sdk/chulib.mk for a description at the top of the file.
+1. Open `projects/pngoptimizer/PngOptimizer.sln`, or `projects/pngoptimizercl/PngOptimizerCL.sln` for the command-line tool.
+2. Build the solution in Debug or Release mode, for Win32 (x86) or x64.
 
-For PngOptimizerCL, do the same except that you should change directory to projects/pngoptimizercl instead.
+The executable is written to the `Win32-Debug`, `Win32-Release`, `x64-Debug` or `x64-Release` sub-directory of the project directory.
 
-### Windows
- 1. Use Microsoft Visual Studio 2019, or a later version with the v142 (VS 2019) build tools, and open projects/pngoptimizer/PngOptimizer.sln
- 2. Build the solution, in either Debug or Release mode, and for Win32 (x86) or x64.
+## Building on Linux
 
-The final build result, PngOptimizer.exe, is located in the Win32-Debug, Win32-Release,
-x64-Debug or x64-Release sub-directory of the PngOptimizer directory.
+Requirements: the build tools, and the GTK+ 3 development library for the graphical application.
 
-For PngOptimizerCL, open projects/pngoptimizercl/PngOptimizerCL.sln instead.
+```bash
+sudo apt install build-essential libgtk-3-dev     # Debian/Ubuntu
+make
+sudo make install
+```
+
+This builds and installs both applications in release mode. To build only one, run `make` in `projects/pngoptimizer` or `projects/pngoptimizercl`. These builds use debug mode unless you pass `CONFIG=release`, and are written to `linux-debug/` or `linux-release/`.
+
+`make` also accepts the targets `clean`, `run`, `install`, `uninstall` and `cov`. See the top of `sdk/chulib.mk`.
 
 ## Unit tests
-On Linux, run `bash unit_tests/run-all.sh`.
 
-On Windows, build unit_tests/chustd_ut/chustd_ut.sln and unit_tests/poeng_ut/poeng_ut.sln, then run
-each program from its own unit_tests directory, as the tests use relative paths.
+On Linux:
 
-## Continuous integration
-The [Build workflow](.github/workflows/windows.yml) runs on GitHub for every push and pull request.
-It builds and tests on Windows (x64 and x86) and Linux. The Windows builds can be downloaded from
-the workflow run.
+```bash
+bash unit_tests/run-all.sh
+```
 
-Pushing a tag starting with `v`, such as `v2.7.1`, creates a GitHub release with the Windows builds.
-The release does not wait for the Linux build, so check that it passes first.
+On Windows, build `unit_tests/chustd_ut/chustd_ut.sln` and `unit_tests/poeng_ut/poeng_ut.sln`, then run each program from its own `unit_tests` directory, as the tests use relative paths.
 
-### Build directories
-The SDK libraries have subdirectories where build files are stored:
- * Win32-Debug for the Windows 32-bit debug version
- * Win32-Release for the Windows 32-bit release version
- * x64-Debug for the Windows 64-bit debug version
- * x64-Release for the Windows 64-bit release version
- * linux-debug for the Linux 64-bit debug version
- * linux-release for the Linux 64-bit release version
+## Continuous integration and releases
+
+The [Build workflow](.github/workflows/windows.yml) runs on every push and pull request. It builds and tests on Windows (x64 and x86) and Linux, and the Windows builds can be downloaded from the workflow run.
+
+Pushing a tag starting with `v`, such as `v2.7.1`, creates a GitHub release with the Windows builds. The release does not wait for the Linux build, so check that it passes first.
 
 ## Packaging
-To build all and create the packages to be downloaded, call from a terminal:
- * On Windows: `distrib/make-distrib.bat`
- * On Linux: `distrib/make-distrib.sh`
 
-Packages will be created in the distrib/download directory.
+| System | Command |
+| --- | --- |
+| Windows | `distrib/make-distrib.bat` |
+| Linux | `distrib/make-distrib.sh` |
 
-On Linux, to build and install everything, you can also use the top level Makefile. This is useful when creating a binary Debian package.
+The packages are created in `distrib/download`. On Linux, the top-level Makefile is also useful for creating a binary Debian package.
 
-## License information
- * The PngOptimizer application in the "projects" directory
-  is distributed under the terms of the GNU General Public License.
- * The PngOptimizerCL application in the "projects" directory
-  is distributed under the terms of the GNU General Public License.
- * The poeng library in the "sdk" directory
-  is distributed under the terms of the GNU Lesser General Public License.
- * The chuwin32 library in the "sdk" directory
-  is distributed under the terms of the Zlib licence.
- * The chustd library in the "sdk" directory
-  is distributed under the terms of the Zlib licence.
- * The chustd uses the Zlib library, distributed under the terms of the
-  ZLib licence.
- * The unit_tests directory uses the Google Test framework, distributed under
-  the terms of the new BSD license.
+## License
+
+| Component | License |
+| --- | --- |
+| PngOptimizer and PngOptimizerCL (`projects`) | GNU General Public License |
+| poeng library (`sdk`) | GNU Lesser General Public License |
+| chuwin32 and chustd libraries (`sdk`) | zlib licence |
+| zlib library, used by chustd | zlib licence |
+| Google Test, used by `unit_tests` | New BSD licence |
